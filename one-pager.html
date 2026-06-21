@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nata · Provider Ops Loop — Agentic MVP (visual spec)</title>
+<style>
+  :root{
+    --brand:#059669; --brand-700:#047857; --brand-50:#ECFDF5; --brand-100:#D1FAE5;
+    --ink:#171717; --c2:#404040; --c3:#525252; --c4:#737373; --line:#E5E5E5; --line2:#F5F5F5;
+    --bg:#FFFFFF; --soft:#FAFAFA; --amber:#B45309; --amber-bg:#FEF3C7;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 32px 64px}
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
+  .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(160deg,var(--brand),var(--brand-700));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  .hd h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+  .hd .sub{color:var(--c3);font-size:15px;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--c3);background:#fff;display:flex;align-items:center;gap:5px}
+  .chip .d{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .chip.brand{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-700)}
+  /* section label */
+  .sl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-700);margin:34px 0 14px}
+  /* steps */
+  .step{margin-bottom:26px;break-inside:avoid}
+  .step .cap{display:flex;gap:12px;align-items:baseline;margin-bottom:8px}
+  .step .num{width:24px;height:24px;border-radius:7px;background:var(--brand-50);color:var(--brand-700);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .step .tt{font-weight:650;font-size:15.5px;letter-spacing:-.01em}
+  .step .where{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c4);margin-left:auto;white-space:nowrap}
+  .step .desc{color:var(--c3);font-size:13.5px;margin:0 0 10px 36px}
+  .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);background:#fff}
+  .shot img{display:block;width:100%}
+  /* reference grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 17px;break-inside:avoid}
+  .card h3{margin:0 0 8px;font-size:13px;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+  .card p,.card li{font-size:13px;color:var(--c3);margin:3px 0}
+  .card ul{margin:4px 0 0;padding-left:18px}
+  .tcell b{color:var(--ink)}
+  .toolchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+  .tchip{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;padding:2px 7px;border-radius:6px;background:var(--line2);color:var(--c2);border:1px solid var(--line)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ok{color:var(--brand-700)} .no{color:var(--amber)}
+  .full{grid-column:1/-1}
+  .foot{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--c4)}
+  @media print{ body{background:#fff} .wrap{padding:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hd">
+    <div class="logo">N</div>
+    <div>
+      <h1>Provider Ops Loop — Agentic MVP</h1>
+      <div class="sub">When a turnover is due, the agent assigns a provider, runs proof-of-execution, and closes with proof — operated by <b>chat + WhatsApp</b>. The human handles only exceptions. A deterministic planner decides; the LLM is just the interface.</div>
+      <div class="chips">
+        <span class="chip brand"><span class="d"></span>Status · Draft</span>
+        <span class="chip">P1 · MVP</span>
+        <span class="chip">Stakeholder · Host</span>
+        <span class="chip">Full-agentic · open (MCP/CLI)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">The flow — 8 screens</div>
+
+  <div class="step">
+    <div class="cap"><span class="num">1</span><span class="tt">Tomorrow is already planned. One apartment is still open.</span><span class="where">Web app · Planning</span></div>
+    <p class="desc">Default view is a planning timeline, <b>not a dashboard</b>. The agent solved tomorrow overnight (3 covered, 1 in progress); only 14 Rue de Rivoli has no provider (amber). The operator acts by talking in the agent bar.</p>
+    <div class="shot"><img src="screens/step-1.png" alt="Planning timeline"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">2</span><span class="tt">The operator just talks — the planner decides, the agent narrates why.</span><span class="where">Web app · Agent</span></div>
+    <p class="desc">Plain-language command. A <b>deterministic planner</b> (apartments × providers × windows × constraints) makes the pick; the LLM only explains the reasoning (zone, availability, rating). No assign-button, no form.</p>
+    <div class="shot"><img src="screens/step-2.png" alt="Agent narrates the planner pick"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">3</span><span class="tt">First contact = a pre-approved utility template, Yes/No buttons.</span><span class="where">Provider · WhatsApp</span></div>
+    <p class="desc">Meta requires the first proactive message to be an <b>approved utility template</b>. Price + window fill template variables; the address is withheld. Karim taps Yes/No — nothing free-form yet.</p>
+    <div class="shot"><img src="screens/step-3.png" alt="WhatsApp utility template offer"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">4</span><span class="tt">No reply → auto-cascade. After “Yes”, the 24h window opens and access is revealed.</span><span class="where">Provider · WhatsApp</span></div>
+    <p class="desc">Karim times out → the agent cascades to Aïcha (another template). Her “Yes” opens a 24h window; <b>only then</b> the agent sends the address + door code. Reveal-after-acceptance is enforced by the tool, not a prompt.</p>
+    <div class="shot"><img src="screens/step-4.png" alt="Cascade and reveal access after acceptance"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">5</span><span class="tt">A short checklist in chat, then a secure link for proof.</span><span class="where">Provider · WhatsApp</span></div>
+    <p class="desc">Inside the 24h window the agent runs a 4-step checklist conversationally, then sends a one-tap secure link to the minimal capture page. No app install for the provider.</p>
+    <div class="shot"><img src="screens/step-5.png" alt="In-chat checklist + secure link"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">6</span><span class="tt">GPS check-in + photo. Closing is blocked until the photo is in.</span><span class="where">Capture · Mobile web</span></div>
+    <p class="desc">One secure mobile page — no login, no install. GPS check-in confirms presence (map pin + coordinates). Close enables <b>only</b> with GPS + at least one photo: proof-gated closure enforced by the tool.</p>
+    <div class="shot"><img src="screens/step-6.png" alt="GPS check-in and photo capture"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">7</span><span class="tt">Rivoli is closed with proof. The agent reports back.</span><span class="where">Web app · Planning</span></div>
+    <p class="desc">The plan updates itself: 14 Rue de Rivoli turns green with proof; the agent reports in the panel. The lists the operator wanted to SEE are one click away — no assign-form to operate.</p>
+    <div class="shot"><img src="screens/step-7.png" alt="Plan updates, mission closed with proof"></div>
+  </div>
+
+  <div class="step">
+    <div class="cap"><span class="num">8</span><span class="tt">The lists are real, lean read-views — seen, not operated.</span><span class="where">Web app · Prestataires</span></div>
+    <p class="desc">A modest nav + lean read-lists (Logements, Clients, Prestataires, Missions). Operating still happens through the agent — here it surfaces a future exception as a natural-language question, not a form.</p>
+    <div class="shot"><img src="screens/step-8.png" alt="Lean read-list of providers"></div>
+  </div>
+
+  <div class="sl">For the engineer — what to build</div>
+  <div class="grid">
+    <div class="card">
+      <h3>🔒 Guardrails (in the tool, not the prompt)</h3>
+      <p class="tcell"><b>reveal_access</b> → address + code <b>only if</b> state = accepted.</p>
+      <p class="tcell"><b>verify_and_close</b> → cannot close without photo + GPS.</p>
+      <p style="margin-top:6px">No caller (agent or human) can bypass them. Every call is audited; the operator can override.</p>
+    </div>
+    <div class="card">
+      <h3>🧩 Capability tools (open interface · CLI/MCP)</h3>
+      <div class="toolchips">
+        <span class="tchip">rank_providers</span><span class="tchip">send_offer</span><span class="tchip">cascade</span>
+        <span class="tchip">assign</span><span class="tchip">reveal_access</span><span class="tchip">verify_and_close</span><span class="tchip">escalate</span>
+      </div>
+      <p style="margin-top:8px">Small surface on purpose — a tool, not a platform.</p>
+    </div>
+    <div class="card">
+      <h3>📡 Trigger</h3>
+      <p>OTA via a <b>channel manager (Channex)</b> behind a <code>CalendarSource</code> interface — checkout derived from the booking. <b>No PMS.</b> Manual one-tap fallback so a flaky sync never blocks a pilot.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Cost-safe by design</h3>
+      <p>The planner is <b>deterministic code</b> (≈0 marginal cost, auditable). The LLM is hit only on operator turns + rare exceptions → ≈ <b>cents/day per conciergerie</b>. Never loop a frontier model per turnover.</p>
+    </div>
+    <div class="card full">
+      <h3>🎯 Scope</h3>
+      <div class="twocol">
+        <div><b class="ok">In (MVP)</b><ul>
+          <li>05 Timeline / perception (Channex feed)</li>
+          <li>01 Assign + cascade + access-after-accept</li>
+          <li>02 Short checklist · 03 Photos + GPS</li>
+          <li>04 Verified closure + auto report</li>
+        </ul></div>
+        <div><b class="no">Out (later)</b><ul>
+          <li>PMS · AI photo validation</li>
+          <li>Conversational-only WhatsApp agent</li>
+          <li>Provider payment · incident escalation (06)</li>
+          <li>AI Sentinel (07) · builder portal</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card full">
+      <h3>✅ Pilot acceptance (1–2 conciergeries · 5–10 real turnovers)</h3>
+      <p>Fewer operational failures than the manual baseline · the assign→execute→verify→close loop runs with little/no human intervention · the pilot <b>visibly shows the agent assigning</b> · for each mission the operator sees who / when / where (GPS) / proof.</p>
+    </div>
+  </div>
+
+  <div class="foot">Nata · Provider Ops Loop — Agentic MVP · visual spec. Interactive demo: <b>demo.html</b> · full written spec: <b>spec.md</b>. Feasibility: WhatsApp Business Cloud API (utility template + 24h window) · Channex · deterministic planner + thin LLM.</div>
+
+</div>
+</body>
+</html>
