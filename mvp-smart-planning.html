@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nata · MVP Smart Planning — doc de cadrage</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --brand:#059669; --brand-700:#047857; --brand-50:#ECFDF5; --brand-100:#D1FAE5;
+    --ink:#111827; --c2:#374151; --c3:#4b5563; --c4:#6b7280; --c5:#9ca3af;
+    --line:#e5e7eb; --line2:#f3f4f6; --bg:#ffffff; --soft:#f9fafb;
+    --amber:#b45309; --amber-bg:#fef3c7; --amber-line:#fde68a;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --blue:#1d4ed8; --blue-bg:#eff6ff;
+    --slate:#0f172a; --wabg:#efe7de;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:48px 28px 110px}
+  h1{font-size:34px;letter-spacing:-.025em;margin:0 0 10px;line-height:1.1}
+  h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-700);margin:0 0 4px}
+  .sec{margin-top:60px}
+  .sec-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+  .sec-head .t{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+  .sec-head .d{color:var(--c4);font-size:14px;margin-top:4px;max-width:780px}
+  p{margin:0 0 12px}
+  b,strong{font-weight:650}
+  .note{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:16px}
+  .logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(155deg,var(--brand),var(--brand-700));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+  .lede{color:var(--c3);font-size:16.5px;max-width:730px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--c3);background:#fff;display:inline-flex;align-items:center;gap:6px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .chip.b1{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-700)}
+  .chip.b2{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+
+  /* statement */
+  .statement{background:var(--slate);color:#fff;border-radius:18px;padding:28px 32px}
+  .statement .big{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .statement .big em{color:#6ee7b7;font-style:normal}
+  .statement .sub{color:#cbd5e1;font-size:14.5px;margin-top:12px}
+
+  /* diagram */
+  .diagram{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 18px;overflow-x:auto}
+  .mermaid{display:flex;justify-content:center}
+
+  /* data table */
+  .dtab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .dtab th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--c5);text-align:left;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .dtab td{font-size:13px;color:var(--c2);padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .dtab tr:last-child td{border-bottom:0}
+  .dtab td b{color:var(--ink)}
+  .src{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .src.man{background:var(--blue-bg);color:var(--blue)}
+  .src.auto{background:var(--brand-50);color:var(--brand-700)}
+  .src.t2{background:var(--amber-bg);color:var(--amber)}
+  .keycall{display:flex;gap:11px;align-items:flex-start;background:var(--brand-50);border:1px solid var(--brand-100);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .keycall .ic{font-size:19px}
+  .keycall p{margin:0;font-size:13.5px;color:#065f46}
+
+  /* features mapping */
+  .ftab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ftab th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:11px 13px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .ftab th.t1{color:var(--brand-700)} .ftab th.t2{color:var(--amber)}
+  .ftab td{font-size:12.5px;color:var(--c2);padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .ftab tr:last-child td{border-bottom:0}
+  .ftab .fnm{font-weight:650;color:var(--ink)}
+  .ftab .fnum{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--c4)}
+  .ftab .lvl{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line2);color:var(--c4)}
+  .ftab td.c1{background:rgba(5,150,105,.06)}
+  .ftab td.c2{background:rgba(180,83,9,.05)}
+  .ftab .g{color:var(--c4);font-weight:400}
+
+  /* WINDOW / app */
+  .win{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 12px 40px -18px rgba(0,0,0,.22)}
+  .win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .win-bar .d{width:11px;height:11px;border-radius:50%}
+  .win-bar .url{margin-left:12px;font-size:11.5px;color:var(--c4);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+  .tabs{display:flex;gap:4px;padding:9px 14px 0;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .tab{font-size:12.5px;font-weight:600;color:var(--c4);padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;cursor:default}
+  .tab.on{background:#fff;color:var(--brand-700);border-color:var(--line)}
+  .app{display:grid;grid-template-columns:150px 1fr}
+  .side{background:#fafafa;border-right:1px solid var(--line);padding:14px 10px}
+  .side .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:2px 6px 16px}
+  .side .blogo{width:22px;height:22px;border-radius:6px;background:linear-gradient(155deg,var(--brand),var(--brand-700));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .nav a{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--c3);padding:8px 10px;border-radius:8px;text-decoration:none;margin-bottom:2px}
+  .nav a.on{background:var(--brand-50);color:var(--brand-700);font-weight:650}
+  .main{padding:16px 18px;display:flex;flex-direction:column;min-height:330px}
+  .main .ph{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c5)}
+  .main .pt{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:2px 0 14px}
+
+  /* planning timeline */
+  .timehdr{display:grid;grid-template-columns:120px 1fr;font-size:10px;color:var(--c5);margin-bottom:4px}
+  .ticks{display:flex;justify-content:space-between}
+  .planrow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0;padding:6px 0;border-top:1px solid var(--line2)}
+  .planrow:first-of-type{border-top:0}
+  .plname{font-size:12px;font-weight:600;color:var(--c2);padding-right:8px}
+  .track{position:relative;height:24px;background:var(--line2);border-radius:6px}
+  .blk{position:absolute;top:0;height:24px;border-radius:6px;font-size:10.5px;font-weight:600;display:flex;align-items:center;padding:0 8px;color:#fff;white-space:nowrap;overflow:hidden}
+  .blk.done{background:var(--brand)}
+  .blk.prog{background:var(--blue)}
+  .blk.open{background:#d97706;outline:2px solid #fbbf24;outline-offset:1px}
+
+  /* agent bar */
+  .agentbar{margin-top:auto;border:1px solid var(--brand-100);background:var(--brand-50);border-radius:11px;padding:11px 13px}
+  .agentbar .who{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--brand-700);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .agentbar .msg{font-size:12.5px;color:var(--c2)}
+  .agentbar .acts{display:flex;gap:7px;margin-top:9px}
+  .abtn{font-size:11.5px;font-weight:650;padding:5px 12px;border-radius:7px;border:1px solid var(--brand);background:var(--brand);color:#fff}
+  .abtn.ghost{background:#fff;color:var(--brand-700)}
+
+  /* mini views */
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .miniwin{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .minihd{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#f3f4f6;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;color:var(--c3)}
+  .minihd .on{color:var(--brand-700)}
+  .minibody{padding:12px}
+  /* kanban */
+  .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kcol .kh{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .kcol .kh .kd{width:7px;height:7px;border-radius:50%}
+  .kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:11px;color:var(--c2);box-shadow:0 1px 1px rgba(0,0,0,.03)}
+  .kcard b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:1px}
+  .kcard .who{color:var(--c4)}
+  /* table mini */
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl th{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+  .tbl td{font-size:11px;color:var(--c2);padding:6px;border-bottom:1px solid var(--line2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .st{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px}
+  .st.done{background:var(--brand-50);color:var(--brand-700)}
+  .st.prog{background:var(--blue-bg);color:var(--blue)}
+  .st.open{background:var(--amber-bg);color:var(--amber)}
+
+  .mockcap{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* phone */
+  .phone{width:300px;margin:0 auto;border:9px solid #111827;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 16px 44px -18px rgba(0,0,0,.4)}
+  .wahead{background:#075e54;color:#fff;padding:13px 14px 11px;display:flex;align-items:center;gap:10px}
+  .wahead .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(155deg,var(--brand),var(--brand-700));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .wahead .nm{font-size:14px;font-weight:650;line-height:1.1}
+  .wahead .stt{font-size:10.5px;color:#bfe6df}
+  .wabody{background:var(--wabg);padding:13px 11px 16px;min-height:430px;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+  .wb{max-width:80%;padding:7px 10px;border-radius:9px;font-size:12.5px;line-height:1.4;margin-bottom:9px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .wb.in{background:#fff;border-top-left-radius:2px;color:#111}
+  .wb.out{background:#dcf8c6;border-top-right-radius:2px;margin-left:auto;color:#111}
+  .wb .tm{font-size:9.5px;color:#94a3b8;text-align:right;margin-top:3px}
+  .wabtns{display:flex;flex-direction:column;gap:5px;margin:-2px 0 9px}
+  .wabtn{background:#fff;border:1px solid #e5e7eb;border-radius:8px;text-align:center;padding:8px;font-size:12.5px;font-weight:600;color:#1d9bf0}
+  .wsys{text-align:center;font-size:10.5px;color:#5b6b7b;background:#fff7d6;border-radius:7px;padding:5px 9px;margin:0 auto 9px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .wawrap{max-width:340px;margin:0 auto}
+
+  /* panels */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:13px;background:#fff;padding:18px 20px}
+  .panel.green{border-color:var(--brand-100);background:var(--brand-50)}
+  .panel.red{border-color:var(--red-line);background:var(--red-bg)}
+  .panel h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .panel.green h4{color:var(--brand-700)} .panel.red h4{color:var(--red)}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{font-size:13px;color:var(--c2);padding:6px 0 6px 22px;position:relative;border-top:1px solid rgba(0,0,0,.05)}
+  .panel li:first-child{border-top:0}
+  .panel li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%}
+  .panel.green li:before{background:var(--brand)} .panel.red li:before{background:var(--red)}
+  .panel li b{color:var(--ink)}
+
+  /* topologies */
+  .topos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .topo{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px}
+  .topo .th{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .topo .ti{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--soft);border:1px solid var(--line)}
+  .topo h4{margin:0;font-size:14px}
+  .topo .who{font-size:11px;color:var(--c5);margin:2px 0 9px}
+  .topo p{margin:0;font-size:12.5px;color:var(--c3)}
+  .topo .dl{font-weight:650;color:var(--c2)}
+
+  /* tiroirs */
+  .tir{border-radius:16px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+  .tir.t1{border-color:var(--brand-100);background:linear-gradient(180deg,var(--brand-50),#fff 30%)}
+  .tir.t2{border-color:var(--amber-line);background:linear-gradient(180deg,var(--amber-bg),#fff 30%)}
+  .tir .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .tir .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .tir.t1 .badge{background:var(--brand);color:#fff} .tir.t2 .badge{background:var(--amber);color:#fff}
+  .tir .dur{font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;border:1px solid}
+  .tir.t1 .dur{color:var(--brand-700);border-color:var(--brand-100);background:#fff}
+  .tir.t2 .dur{color:var(--amber);border-color:var(--amber-line);background:#fff}
+  .tir h3{margin:2px 0 4px;font-size:20px;letter-spacing:-.01em}
+  .tir .sub{font-size:13.5px;color:var(--c3);margin-bottom:16px}
+  .task{display:flex;gap:13px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)}
+  .task:before{counter-increment:tk;content:counter(tk);flex:0 0 26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .tir.t1 .tasks{counter-reset:tk} .tir.t2 .tasks{counter-reset:tk}
+  .tir.t1 .task:before{background:var(--brand);color:#fff} .tir.t2 .task:before{background:var(--amber);color:#fff}
+  .task .tx{font-size:14px;color:var(--ink);font-weight:600}
+  .task .tx small{display:block;font-weight:400;color:var(--c4);font-size:12.5px;margin-top:2px}
+  .par{font-size:12px;color:var(--c4);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin-top:14px}
+
+  /* surfaces */
+  .surfs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .surf{border:1px solid var(--line);border-radius:13px;background:#fff;padding:17px}
+  .surf .si{font-size:21px;margin-bottom:7px}
+  .surf h4{margin:0 0 5px;font-size:14.5px}
+  .surf p{margin:0;font-size:12.5px;color:var(--c3)}
+
+  .foot{margin-top:70px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--c5)}
+
+  /* fiches config */
+  .fiches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fiche{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+  .fiche .fhd{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:var(--soft)}
+  .fiche .fav{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;flex-shrink:0}
+  .fiche .fnm{font-weight:700;font-size:15px;line-height:1.15}
+  .fiche .fsub{font-size:11.5px;color:var(--c4)}
+  .ftype{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .ftype.soc{background:var(--blue-bg);color:var(--blue)}
+  .ftype.dir{background:var(--brand-50);color:var(--brand-700)}
+  .fbody{padding:12px 15px}
+  .frow{display:grid;grid-template-columns:108px 1fr auto;gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px;align-items:center}
+  .frow:first-child{border-top:0}
+  .fk{color:var(--c5);font-size:11.5px}
+  .fv{color:var(--c2)}
+  .fv b{color:var(--ink)}
+  .stag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
+  .stag.auto{background:#eff6ff;color:#1d4ed8}
+  .stag.todo{background:#fef3c7;color:#b45309}
+  .srcleg{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:12.5px;color:var(--c4)}
+  .srcleg span{display:inline-flex;align-items:center;gap:7px}
+  .origin{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .origin.a{background:#eff6ff;color:#1d4ed8}
+  .origin.t{background:#fef3c7;color:#b45309}
+  .cflow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .cstep{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;position:relative}
+  .cstep .cn{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .cstep h5{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .cstep p{margin:0;font-size:12px;color:var(--c3)}
+  .carr{display:none}
+  .lchips{display:flex;flex-wrap:wrap;gap:5px}
+  .lchip{font-size:11px;background:var(--line2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--c3)}
+  .ftypes{display:flex;gap:6px;flex-wrap:wrap}
+  .ftypes .ft{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--c4)}
+  .ftypes .ft.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue);font-weight:600}
+  .ftypes .ft.ong{border-color:var(--brand);background:var(--brand-50);color:var(--brand-700);font-weight:600}
+
+  @media (max-width:820px){
+    .two,.topos,.surfs,.minis,.fiches{grid-template-columns:1fr}
+    .kan{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div class="logo">N</div>
+    <div>
+      <h1>MVP — Smart Planning des rotations</h1>
+      <div class="lede">L'agent qui voit chaque rotation arriver, trouve le bon prestataire <b>tout seul</b> (et gère les ratés), le confirme sur WhatsApp, et clôt avec preuve. Construit à partir de 9 interviews de conciergeries.</div>
+      <div class="chips">
+        <span class="chip b1"><span class="dot"></span>Tiroir 1 · ~4 semaines</span>
+        <span class="chip b2">Tiroir 2 · +2 à 3 semaines</span>
+        <span class="chip">Doc de cadrage · v7 · à valider</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPE -->
+  <div class="sec">
+    <div class="statement">
+      <div class="big">Nata n'est pas un <em>Uber du ménage</em>. C'est le <em>copilote du planning</em> : il anticipe chaque rotation, propose le bon prestataire, gère les refus et les trous <em>sans déranger le gérant</em>, et ne remonte que les vraies exceptions — <em>avec déjà une solution.</em></div>
+      <div class="sub">Le grind quotidien des conciergeries, ce n'est pas « prouver que le ménage est fait », c'est la <b>coordination</b> : qui fait quoi, c'est confirmé ?, c'est prêt avant le prochain voyageur ?</div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Vue technique</h2>
+      <div class="t">Le schéma d'architecture</div>
+      <div class="d">Nata se branche sur les OTA via un <b>channel manager</b> (Channex ou équivalent — pur tuyau, pas de PMS). Il synchronise l'existant : zéro ressaisie. Ne reste qu'un petit complément opérationnel propre à Nata.</div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  subgraph OTAS["🌐 OTA"]
+    AIR["Airbnb"]
+    BOOK["Booking"]
+    VRBO["Vrbo…"]
+  end
+  CM["🔌 Channel manager&#10;Channex ou équivalent"]
+  subgraph NSPEC["🛠️ Complément Nata — petit volume"]
+    NS["Codes d'accès · presta habituel&#10;n° WhatsApp prestas&#10;import léger / appris"]
+  end
+  subgraph NATA["🧠 Nata"]
+    AGENT["Agent + Planner déterministe"]
+    DB[("Base&#10;Logements · Prestas · Missions")]
+    STORE[("Photos")]
+  end
+  GER["👤 Gérant — Web app"]
+  WA["💬 WhatsApp 1:1"]
+  PRESTA["🧹 Prestataire / Manager"]
+  LINK["📱 Lien sécurisé mobile"]
+  TERR["📸 Agent terrain"]
+
+  AIR --> CM
+  BOOK --> CM
+  VRBO --> CM
+  CM -- "logements · réservations&#10;voyageurs · turnovers" --> AGENT
+  NS --> DB
+  AGENT <--> DB
+  GER <--> AGENT
+  AGENT --> WA --> PRESTA
+  PRESTA --> WA --> AGENT
+  AGENT --> LINK --> TERR
+  TERR -- photo+GPS --> STORE
+  TERR --> AGENT
+
+  classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef ext fill:#EFF6FF,stroke:#DBEAFE,color:#1E3A8A;
+  classDef set fill:#FEF3C7,stroke:#FDE68A,color:#92400E;
+  class AGENT,DB,STORE nata;
+  class CM,WA,LINK ext;
+  class NS set;
+      </pre>
+    </div>
+    <p class="note">Le <b>planner</b> (qui décide qui fait quoi) = <b>code déterministe</b> : fiable, traçable, ≈0 coût. Le <b>LLM</b> = juste l'interface (comprendre le langage du gérant, formuler les messages, gérer l'ambigu). Jamais de gros modèle en boucle → coût ≈ quelques centimes/jour par conciergerie.</p>
+  </div>
+
+  <!-- DONNÉES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le point clé</h2>
+      <div class="t">Synchroniser l'existant — jamais ressaisir</div>
+      <div class="d">Le pitch, c'est <b>gagner du temps</b>. Donc on se branche sur ce qu'ils ont déjà (les OTA, via channel manager) et on récupère tout. Voilà ce qui alimente quoi.</div>
+    </div>
+    <table class="dtab">
+      <thead><tr><th>Donnée</th><th>Source</th><th>Quand</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Logements</b><br>nom, adresse, capacité</td>
+          <td><span class="src auto">Channel manager → OTA</span></td>
+          <td>À la connexion (auto, zéro saisie)</td>
+        </tr>
+        <tr>
+          <td><b>Réservations / turnovers</b><br>dates départ→arrivée, nb voyageurs, heures check-in/out</td>
+          <td><span class="src auto">Channel manager → OTA</span></td>
+          <td>En continu (temps réel)</td>
+        </tr>
+        <tr>
+          <td><b>Complément Nata</b><br>code d'accès, presta habituel / logement, n° WhatsApp prestas</td>
+          <td><span class="src man">Import léger ou appris à l'usage</span></td>
+          <td>Une fois / progressif (petit volume)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="keycall">
+      <span class="ic">🎯</span>
+      <p><b>Le channel manager donne déjà le nb de voyageurs et les heures.</b> Donc la donnée n'est PAS le blocage. Le <b>tiroir 1</b> a tout ce qu'il faut : rotations (channel manager) + un petit complément Nata (codes, presta habituel). La <b>checklist contextualisée</b> reste tiroir 2 non pas faute de données, mais parce que le <b>moteur de checklist + preuve</b> est le gros du build. <span style="color:#047857">Décision d'archi : Nata = OTA via channel manager (pur tuyau), PAS de PMS.</span></p>
+    </div>
+  </div>
+
+  <!-- INFRA / FICHES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>L'infra de base</h2>
+      <div class="t">Les fiches qui font tourner l'agent</div>
+      <div class="d"><b>Deux origines bien distinctes.</b> Le <b>Logement</b> arrive <b>tout seul</b> du channel manager (adresse, capacité, voyageurs, dates). Le <b>Prestataire</b> et le <b>mapping « qui fait quoi »</b> ne sont nulle part dans l'OTA → c'est ça qu'on complète (une fois, puis Nata apprend).</div>
+    </div>
+
+    <div class="srcleg">
+      <span><span class="stag auto">🔌 AUTO</span> synchronisé du channel manager — rien à taper</span>
+      <span><span class="stag todo">✍️ À COMPLÉTER</span> rempli une fois par toi, ou appris à l'usage</span>
+    </div>
+
+    <div class="fiches">
+
+      <!-- Fiche logement : MIXTE -->
+      <div class="fiche">
+        <div class="fhd">
+          <span class="fav" style="background:#059669">🏠</span>
+          <div><div class="fnm">Appt 4B Bastille</div><div class="fsub">Fiche logement</div></div>
+          <span class="origin a">🔌 vient de l'OTA + complété</span>
+        </div>
+        <div class="fbody">
+          <div class="frow"><span class="fk">Adresse</span><span class="fv">12 Rue de la Roquette</span><span class="stag auto">🔌 auto</span></div>
+          <div class="frow"><span class="fk">Capacité</span><span class="fv">2 pièces · 4 voyageurs</span><span class="stag auto">🔌 auto</span></div>
+          <div class="frow"><span class="fk">Rotations</span><span class="fv">départ→arrivée, en continu</span><span class="stag auto">🔌 auto</span></div>
+          <div class="frow"><span class="fk">Code d'accès</span><span class="fv"><b>34B72</b> 🔒</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Politique</span><span class="fv"><div class="ftypes"><span class="ft ong">Presta habituel</span><span class="ft">Pool</span></div></span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Presta habituel</span><span class="fv"><b>Marie</b> <span style="color:#9ca3af">(direct)</span></span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Backup</span><span class="fv">Sofia → puis AgenceX</span><span class="stag todo">✍️</span></div>
+        </div>
+      </div>
+
+      <!-- Fiche prestataire : 100% à compléter -->
+      <div class="fiche">
+        <div class="fhd">
+          <span class="fav" style="background:#1d4ed8">🏢</span>
+          <div><div class="fnm">AgenceX Propreté</div><div class="fsub">Fiche prestataire</div></div>
+          <span class="origin t">✍️ 100 % à compléter</span>
+        </div>
+        <div class="fbody">
+          <div class="frow"><span class="fk">Type</span><span class="fv"><div class="ftypes"><span class="ft on">Société</span><span class="ft">Direct</span><span class="ft">Pool</span></div></span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Contact WA</span><span class="fv">Karim (manager) · +33 6 12 ••</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Zone</span><span class="fv">Paris centre (1–4ᵉ)</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Note</span><span class="fv">★ 4,8</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Tarif</span><span class="fv">45 € / rotation</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Logements</span><span class="fv"><div class="lchips"><span class="lchip">Marais</span><span class="lchip">Canal</span><span class="lchip">+3</span></div></span><span class="stag todo">✍️</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FLOW DE COMPLÉTION -->
+    <div style="margin-top:6px">
+      <div class="d" style="font-size:13px;color:var(--c4);margin:18px 0 0"><b style="color:var(--c2)">Comment on remplit le « à compléter » sans ressaisir tout :</b></div>
+      <div class="cflow">
+        <div class="cstep">
+          <div class="cn">1</div>
+          <h5>🔌 Connexion channel manager</h5>
+          <p>Les logements arrivent <b>déjà remplis</b> : adresse, capacité, voyageurs, dates. Le parc se monte tout seul, zéro saisie.</p>
+        </div>
+        <div class="cstep">
+          <div class="cn">2</div>
+          <h5>✍️ Complétion guidée — une fois</h5>
+          <p>Nata liste les trous et demande : <i>« 4B — qui est l'habituel ? »</i>. Tu réponds, ou tu <b>importes ton fichier prestas</b> (1 fichier Sheet/CSV). Codes d'accès idem.</p>
+        </div>
+        <div class="cstep">
+          <div class="cn">3</div>
+          <h5>🤖 Apprentissage continu</h5>
+          <p>Le presta qui revient sur un logement <b>devient l'habituel</b> proposé ; les refus et retards ajustent les notes. La config s'améliore seule.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Ces deux fiches = le <b>« complément Nata »</b> du schéma d'archi. <b>C'est le carburant du planner</b> : sans le mapping « 4B → Marie, sinon Sofia », Nata ne peut pas proposer à l'étape 2 du flow. Le logement, lui, ne coûte rien (channel manager).</p>
+  </div>
+
+  <!-- APP — 3 VUES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>À quoi ça ressemble — 1/2</h2>
+      <div class="t">L'app du gérant — 3 vues des mêmes rotations</div>
+      <div class="d">Mêmes données, 3 façons de regarder. <b>Planning</b> (calendrier), <b>Kanban</b> (par statut), <b>Tableau</b> (liste). On bascule d'un onglet.</div>
+    </div>
+
+    <!-- hero: PLANNING -->
+    <div class="win">
+      <div class="win-bar">
+        <span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span>
+        <span class="url">app.nata.so/planning</span>
+      </div>
+      <div class="tabs">
+        <span class="tab on">🗓️ Planning</span>
+        <span class="tab">📋 Kanban</span>
+        <span class="tab">▦ Tableau</span>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="brand"><span class="blogo">N</span> Nata</div>
+          <div class="nav">
+            <a class="on" href="#">🗓️ Planning</a>
+            <a href="#">🏠 Logements</a>
+            <a href="#">🧹 Prestataires</a>
+            <a href="#">📋 Missions</a>
+          </div>
+        </div>
+        <div class="main">
+          <div class="ph">Mercredi 26 juin · 4 rotations</div>
+          <div class="pt">Vue Planning</div>
+
+          <div class="timehdr"><div></div><div class="ticks"><span>8h</span><span>10h</span><span>12h</span><span>14h</span><span>16h</span><span>18h</span></div></div>
+          <div class="planrow"><div class="plname">Studio Marais</div><div class="track"><div class="blk done" style="left:30%;width:40%">Léa · fait ✓</div></div></div>
+          <div class="planrow"><div class="plname">2P Canal St-Martin</div><div class="track"><div class="blk done" style="left:20%;width:60%">AgenceX · fait ✓</div></div></div>
+          <div class="planrow"><div class="plname">Loft Oberkampf</div><div class="track"><div class="blk prog" style="left:40%;width:50%">Karim · en cours</div></div></div>
+          <div class="planrow"><div class="plname">Appt 4B Bastille</div><div class="track"><div class="blk open" style="left:30%;width:40%">à assigner</div></div></div>
+
+          <div class="agentbar">
+            <div class="who">⚡ Nata</div>
+            <div class="msg"><b>4B Bastille</b> — rotation 11h-15h. Marie (habituelle) est <b>en congé</b>. Je propose <b>Sofia</b> : à 600 m, dispo, notée 4,7. J'envoie l'offre ?</div>
+            <div class="acts"><span class="abtn">Envoyer à Sofia</span><span class="abtn ghost">Voir d'autres</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- minis: KANBAN + TABLEAU -->
+    <div class="minis">
+      <div class="miniwin">
+        <div class="minihd">📋 <span class="on">Vue Kanban</span> — par statut</div>
+        <div class="minibody">
+          <div class="kan">
+            <div class="kcol">
+              <div class="kh"><span class="kd" style="background:#d97706"></span>À assigner</div>
+              <div class="kcard"><b>Appt 4B Bastille</b><span class="who">11h–15h · proposé : Sofia</span></div>
+            </div>
+            <div class="kcol">
+              <div class="kh"><span class="kd" style="background:#1d4ed8"></span>En cours</div>
+              <div class="kcard"><b>Loft Oberkampf</b><span class="who">Karim · arrivé 12h</span></div>
+            </div>
+            <div class="kcol">
+              <div class="kh"><span class="kd" style="background:#059669"></span>Fait</div>
+              <div class="kcard"><b>Studio Marais</b><span class="who">Léa · photo ✓</span></div>
+              <div class="kcard"><b>2P Canal</b><span class="who">AgenceX · photo ✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="miniwin">
+        <div class="minihd">▦ <span class="on">Vue Tableau</span> — liste</div>
+        <div class="minibody">
+          <table class="tbl">
+            <thead><tr><th>Logement</th><th>Créneau</th><th>Presta</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>Studio Marais</td><td>11–15h</td><td>Léa</td><td><span class="st done">Fait</span></td></tr>
+              <tr><td>2P Canal</td><td>10–16h</td><td>AgenceX</td><td><span class="st done">Fait</span></td></tr>
+              <tr><td>Loft Oberkampf</td><td>12–17h</td><td>Karim</td><td><span class="st prog">En cours</span></td></tr>
+              <tr><td>Appt 4B</td><td>11–15h</td><td>— Sofia ?</td><td><span class="st open">À assigner</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">3 onglets, mêmes rotations. Le gérant choisit sa vue : <b>Planning</b> pour voir le temps, <b>Kanban</b> pour l'avancement, <b>Tableau</b> pour tout balayer.</div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>À quoi ça ressemble — 2/2</h2>
+      <div class="t">Côté prestataire — WhatsApp (avec un refus géré en direct)</div>
+      <div class="d">Karim refuse, Nata <b>cascade tout seul</b> vers Sofia. L'adresse n'arrive qu'<b>après</b> le « oui ».</div>
+    </div>
+    <div class="wawrap">
+      <div class="phone">
+        <div class="wahead">
+          <span class="av">N</span>
+          <div><div class="nm">Nata</div><div class="stt">compte pro · en ligne</div></div>
+        </div>
+        <div class="wabody">
+          <div class="wsys">Nouvelle offre de mission</div>
+          <div class="wb in">Bonjour Karim 👋 Rotation ménage dispo — <b>mercredi 11h–15h, secteur Bastille</b>. 45 €. Dispo ?<div class="tm">10:02</div></div>
+          <div class="wabtns"><div class="wabtn">✅ Oui, je prends</div><div class="wabtn">❌ Non</div></div>
+          <div class="wb out">Non, pas dispo aujourd'hui<div class="tm">10:04 ✓✓</div></div>
+          <div class="wsys">Karim a décliné → Nata passe au suivant</div>
+          <div class="wb in">Pas de souci 🙌 Bonjour Sofia 👋 Rotation dispo — <b>mercredi 11h–15h, Bastille</b>. 45 €. Dispo ?<div class="tm">10:05</div></div>
+          <div class="wabtns"><div class="wabtn">✅ Oui, je prends</div><div class="wabtn">❌ Non</div></div>
+          <div class="wb out">Oui 👍<div class="tm">10:07 ✓✓</div></div>
+          <div class="wb in">Parfait ✅ <b>12 Rue de la Roquette</b>, code <b>34B72</b>, 3ᵉ gauche.<br>À l'arrivée, ouvre ce lien pour le check-in + la photo 👇<br><span style="color:#1d9bf0">nata.so/m/x7k2</span><div class="tm">10:07</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENTIC FLOW -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le cœur</h2>
+      <div class="t">Le flow agentique complet (toutes les branches)</div>
+      <div class="d">Pas juste « le presta dit oui ». Ce que Nata fait quand ça coince : refus, silence, pas de backup, pas de presta habituel, fenêtre trop courte.</div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TD
+  A["📅 Turnover détecté"] --> B{"Fenêtre assez longue&#10;pour le ménage ?"}
+  B -- Non --> B1["⚠️ Alerte gérant&#10;rotation à risque"]
+  B -- Oui --> C{"Politique du logement ?"}
+  C -- "Presta habituel" --> D["Offre au presta habituel"]
+  C -- "Pool / équipe" --> E["Classe le pool&#10;(zone · dispo · note)&#10;→ offre au n°1"]
+  C -- "Aucune (nouveau)" --> F["Propose au gérant&#10;les prestas de la zone"]
+  D --> G{"Réponse ?&#10;(timeout 30 min)"}
+  E --> G
+  G -- "✅ Oui" --> H["Accepté → fenêtre 24h&#10;→ adresse + code"]
+  G -- "❌ Non / silence" --> I{"Un suivant dispo ?&#10;(backup ou pool)"}
+  I -- "Oui" --> J["Offre au suivant"] --> G
+  I -- "Non" --> K["🆘 Escalade gérant&#10;+ 3 prestas proposés"]
+  F --> L["Gérant choisit"]
+  K --> L
+  L --> D
+  H --> M["Exécution&#10;→ clôture légère : fait + photo"]
+  M --> N["🟢 Plan à jour&#10;dispo rouverte"]
+
+  classDef start fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef esc fill:#FEF2F2,stroke:#FECACA,color:#991B1B;
+  classDef ok fill:#ECFDF5,stroke:#6EE7B7,color:#065F46;
+  class A start;
+  class B1,K esc;
+  class H,M,N ok;
+      </pre>
+    </div>
+    <div class="two" style="margin-top:18px">
+      <div class="panel green">
+        <h4>⚡ Ce qui le rend agentique</h4>
+        <ul>
+          <li><b>Anticipe</b> : il résout les rotations à l'avance, la nuit — le matin tout est quasi prêt.</li>
+          <li><b>Cascade seul</b> : refus/silence → presta suivant <b>sans déranger</b> le gérant.</li>
+          <li><b>Vérifie la faisabilité</b> : fenêtre trop courte → il prévient <b>avant</b> que ça casse.</li>
+          <li><b>Escalade utile</b> : quand il bloque, il remonte <b>avec 3 options</b>, pas juste « au secours ».</li>
+          <li><b>Explique ses choix</b> : « Marie en congé → Sofia, plus proche, mieux notée ».</li>
+        </ul>
+      </div>
+      <div class="panel red">
+        <h4>🧯 Les ratés, tous gérés</h4>
+        <ul>
+          <li><b>Le presta dit non</b> → backup défini, puis cascade.</li>
+          <li><b>Personne ne répond</b> (timeout 30 min) → presta suivant.</li>
+          <li><b>Pas de presta habituel</b> → propose ceux de la zone au gérant.</li>
+          <li><b>Plus personne dispo</b> → escalade gérant + 3 propositions.</li>
+          <li><b>Fenêtre trop courte</b> → alerte « rotation à risque » en amont.</li>
+          <li><b>Photo manquante</b> → impossible de clôturer (garde-fou).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPOLOGIES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>La contrainte clé</h2>
+      <div class="t">3 façons de gérer les prestas — un seul flow</div>
+      <div class="d">Seul le <b>dispatch</b> change. La <b>clôture</b> est identique pour les 3 (lien sécurisé universel).</div>
+    </div>
+    <div class="topos">
+      <div class="topo">
+        <div class="th"><div class="ti">👤</div><h4>Presta en direct</h4></div>
+        <div class="who">Nicolas · David · Célina</div>
+        <p><span class="dl">Dispatch :</span> 1:1 à la personne. <span class="dl">Raté :</span> backup → gérant. <span class="dl">Clôture :</span> le presta ouvre le lien.</p>
+      </div>
+      <div class="topo">
+        <div class="th"><div class="ti">🏢</div><h4>Société / agence</h4></div>
+        <div class="who">Etan · Sébastien · Steve</div>
+        <p><span class="dl">Dispatch :</span> 1:1 au <b>manager</b>, qui redispatche en interne. <span class="dl">Clôture :</span> il transfère le lien à son agent terrain.</p>
+      </div>
+      <div class="topo">
+        <div class="th"><div class="ti">🔁</div><h4>Pool / équipe</h4></div>
+        <div class="who">Leonard (200 biens)</div>
+        <p><span class="dl">Dispatch :</span> 1:1 au n°1 du <b>pool classé</b>. <span class="dl">Raté :</span> <b>cascade auto</b>. <span class="dl">Clôture :</span> celui qui accepte ouvre le lien.</p>
+      </div>
+    </div>
+    <p class="note">Le « 1 fil par logement » qu'ils adorent vit dans <b>l'écran Nata</b>, pas dans un groupe WhatsApp (l'API WhatsApp ne sait pas poster dans leurs groupes) → groupes/app prestataire = tiroir 2.</p>
+  </div>
+
+  <!-- FEATURES ALIGNMENT -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Alignement carte MVP (Notion)</h2>
+      <div class="t">Les 5 features — où chacune vit</div>
+      <div class="d">Les 5 briques de la carte MVP Notion, reliées à notre découpage. On ne change pas le périmètre : on le met en œuvre en 2 temps (léger → complet).</div>
+    </div>
+    <table class="ftab">
+      <thead><tr>
+        <th>Feature (carte Notion)</th><th>Niveau</th><th class="t1">🟢 Tiroir 1 — léger</th><th class="t2">🟠 Tiroir 2 — complet</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="fnum">05</span> <span class="fnm">Timeline / Perception</span><br><span class="g">voir les rotations arriver</span></td>
+          <td><span class="lvl">perception</span></td>
+          <td class="c1">Turnovers synchronisés via channel manager + timeline <b>3 vues</b> (Planning / Kanban / Tableau)</td>
+          <td class="c2">Signaux de risque, Channex temps réel</td>
+        </tr>
+        <tr>
+          <td><span class="fnum">01</span> <span class="fnm">Smart Provider Assignment</span><br><span class="g">trouver + sécuriser le bon presta</span></td>
+          <td><span class="lvl">L3</span></td>
+          <td class="c1">Propose presta connu / pool, <b>cascade + escalade</b> (gérant valide d'un tap)</td>
+          <td class="c2">Dispatch <b>100 % autonome</b> (zéro tap)</td>
+        </tr>
+        <tr>
+          <td><span class="fnum">02</span> <span class="fnm">Interactive Checklist</span><br><span class="g">guider le prestataire</span></td>
+          <td><span class="lvl">L1/L2</span></td>
+          <td class="c1">Checklist standard courte (par logement)</td>
+          <td class="c2"><b>Contextualisée</b> par résa (3 voyageurs → 3 serviettes)</td>
+        </tr>
+        <tr>
+          <td><span class="fnum">03</span> <span class="fnm">Proof-Based Quality</span><br><span class="g">prouver le travail</span></td>
+          <td><span class="lvl">L1/L2</span></td>
+          <td class="c1"><b>1 photo</b> (+ check-in GPS optionnel)</td>
+          <td class="c2">GPS <b>obligatoire</b> + photo par étape + inventaire</td>
+        </tr>
+        <tr>
+          <td><span class="fnum">04</span> <span class="fnm">Mission Closure &amp; Report</span><br><span class="g">clore + tracer</span></td>
+          <td><span class="lvl">L3</span></td>
+          <td class="c1">Clôture légère → mission <b>verte</b>, dispo rouverte</td>
+          <td class="c2"><b>Rapport complet</b> (horodatage, GPS, photos, notes) + historique</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Mêmes 5 features que la carte MVP Notion — périmètre inchangé, mis en œuvre en 2 temps. <b>Hors MVP</b> (rappel) : 06 Smart Escalation · 07 AI Sentinel.</p>
+  </div>
+
+  <!-- TIROIRS -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le plan de construction</h2>
+      <div class="t">Les 2 tiroirs : contenu, durée, tâches</div>
+      <div class="d">On construit le tiroir 1, on valide sur un pilote, on ouvre le tiroir 2. Le 2 garde tout le 1 et ne fait que muscler.</div>
+    </div>
+
+    <div class="tir t1">
+      <div class="top">
+        <span class="badge">Tiroir 1 — le shippable</span>
+        <span class="dur">⏱️ ~4–5 semaines · 1–2 devs</span>
+      </div>
+      <h3>Planning + clôture légère</h3>
+      <div class="sub">Voir les rotations (3 vues), assigner le bon presta (et gérer les ratés), confirmer sur WhatsApp, clôturer avec 1 photo.</div>
+      <div class="tasks">
+        <div class="task"><div class="tx">Brancher le channel manager<small>Connexion OTA via Channex (ou équivalent) → logements + réservations + turnovers se synchronisent en auto. Zéro ressaisie. iCal/manuel en filet de secours.</small></div></div>
+        <div class="task"><div class="tx">Compléter le « Nata-spécifique »<small>Le petit volume que l'OTA ne donne pas : codes d'accès, presta habituel par logement, n° WhatsApp des prestas. Import léger ou appris à l'usage.</small></div></div>
+        <div class="task"><div class="tx">L'app — 3 vues<small>Planning (calendrier), Kanban (statut), Tableau (liste). Mêmes rotations, code couleur par statut.</small></div></div>
+        <div class="task"><div class="tx">Le moteur d'assignation<small>Propose le presta connu, ou classe le pool. Gère refus / silence / pas de backup / escalade.</small></div></div>
+        <div class="task"><div class="tx">La barre agent<small>Le gérant valide ou dispatche en langage naturel ; Nata explique ses choix.</small></div></div>
+        <div class="task"><div class="tx">Brancher WhatsApp<small>Template d'offre Oui/Non + lecture des réponses (acceptation, refus, silence).</small></div></div>
+        <div class="task"><div class="tx">La logique accès + cascade<small>Adresse/code après « oui » seulement ; cascade auto au suivant si « non ».</small></div></div>
+        <div class="task"><div class="tx">Le lien sécurisé mobile<small>1 page : photo + check-in GPS, sans login, sans app. Ouvrable par n'importe qui.</small></div></div>
+        <div class="task"><div class="tx">La clôture légère<small>« Fait + photo » → mission verte, dispo rouverte automatiquement.</small></div></div>
+        <div class="task"><div class="tx">Les 2 garde-fous<small>Pas d'accès avant acceptation · pas de clôture sans photo.</small></div></div>
+      </div>
+      <div class="par">▶️ <b>Dès le jour 1, en parallèle :</b> (1) lancer la validation du template WhatsApp chez Meta (~48 h à 2 semaines) ; (2) ouvrir le compte channel manager + clés API. <b>La tâche 1 (channel manager) est la plus lourde</b> — à attaquer en premier.</div>
+    </div>
+
+    <div class="tir t2">
+      <div class="top">
+        <span class="badge">Tiroir 2 — l'extension</span>
+        <span class="dur">⏱️ +2 à 3 semaines</span>
+      </div>
+      <h3>Preuve forte + autonomie totale</h3>
+      <div class="sub">On garde tout le tiroir 1 et on muscle : vraie preuve qualité, checklist intelligente, dispatch 100 % auto, plus de canaux.</div>
+      <div class="tasks">
+        <div class="task"><div class="tx">Moteur de checklist contextualisée<small>Templates par logement, adaptés à la résa : 3 voyageurs → 3 serviettes (pain de Nicolas). La donnée voyageur est déjà là (channel manager) — ici on construit le moteur + l'exécution.</small></div></div>
+        <div class="task"><div class="tx">Preuve forte<small>GPS check-in obligatoire + photo par étape (pas juste 1 photo).</small></div></div>
+        <div class="task"><div class="tx">Contrôle inventaire / linge<small>Détecte le manquant et le cassé (pain Angelika, Steve, Nicolas).</small></div></div>
+        <div class="task"><div class="tx">Rapport de clôture complet<small>Horodatage, GPS, toutes les photos, notes + historique par presta/logement.</small></div></div>
+        <div class="task"><div class="tx">Dispatch 100 % autonome<small>Cascade et escalade sans le moindre tap du gérant (il ne voit que les exceptions).</small></div></div>
+        <div class="task"><div class="tx">Groupes WhatsApp / app presta<small>Coller à leur habitude de groupes, ou app légère prestataire.</small></div></div>
+        <div class="task"><div class="tx">Auto-facturation propriétaire<small>Facture mensuelle auto des ménages par proprio (pain de Leonard).</small></div></div>
+      </div>
+      <div class="par">Le tiroir 2 se re-priorise <b>après le pilote</b>, selon ce que le terrain réclame vraiment.</div>
+    </div>
+  </div>
+
+  <!-- SURFACES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Les écrans</h2>
+      <div class="t">3 surfaces, 3 rôles</div>
+    </div>
+    <div class="surfs">
+      <div class="surf"><div class="si">🖥️</div><h4>Gérant — Web app</h4><p>3 vues (Planning / Kanban / Tableau) + barre agent pour dispatcher en langage naturel + fiches Logements / Prestas / Missions.</p></div>
+      <div class="surf"><div class="si">💬</div><h4>Prestataire — WhatsApp</h4><p>1:1 : offre Oui/Non, puis fenêtre 24 h pour l'adresse, le code, les rappels. Aucune app à installer.</p></div>
+      <div class="surf"><div class="si">📱</div><h4>Terrain — page mobile</h4><p>1 page via lien sécurisé : photo + check-in GPS, sans login. Ouvrable par n'importe quel agent terrain.</p></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Nata · MVP Smart Planning — doc de cadrage interne v3 · construit à partir de 9 interviews conciergeries (Etan, Steve, Angelika, Leonard, Sébastien, Nicolas, Célina, Frédérick, David). Document de travail, à ajuster ensemble avant la spec d'implémentation.
+  </div>
+
+</div>
+<script>
+  mermaid.initialize({startOnLoad:true, theme:'base', themeVariables:{
+    fontFamily:'Inter, sans-serif', fontSize:'14px',
+    primaryColor:'#ffffff', primaryBorderColor:'#d1d5db', primaryTextColor:'#111827',
+    lineColor:'#9ca3af', secondaryColor:'#f9fafb', tertiaryColor:'#f3f4f6'
+  }});
+</script>
+</body>
+</html>
