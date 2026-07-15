@@ -264,7 +264,7 @@
       <div class="chips">
         <span class="chip b1"><span class="dot"></span>Tiroir 1 · ~4 semaines</span>
         <span class="chip b2">Tiroir 2 · +2 à 3 semaines</span>
-        <span class="chip">Doc de cadrage · v7 · à valider</span>
+        <span class="chip">Doc de cadrage · v8 · tiroir 1 = iCal</span>
       </div>
     </div>
   </div>
@@ -282,7 +282,7 @@
     <div class="sec-head">
       <h2>Vue technique</h2>
       <div class="t">Le schéma d'architecture</div>
-      <div class="d">Nata se branche sur les OTA via un <b>channel manager</b> (Channex ou équivalent — pur tuyau, pas de PMS). Il synchronise l'existant : zéro ressaisie. Ne reste qu'un petit complément opérationnel propre à Nata.</div>
+      <div class="d">Nata se branche sur les OTA via leur <b>export iCal</b> (le lien que l'hôte donne — <b>gratuit, et ça ne débranche rien</b> chez le client, pas de PMS ni de channel manager au tiroir 1). Il synchronise les rotations : zéro ressaisie. Ne reste qu'un petit complément opérationnel propre à Nata.</div>
     </div>
     <div class="diagram">
       <pre class="mermaid">
@@ -292,7 +292,7 @@ flowchart LR
     BOOK["Booking"]
     VRBO["Vrbo…"]
   end
-  CM["🔌 Channel manager&#10;Channex ou équivalent"]
+  CM["🔌 Export iCal&#10;lien donné par l'hôte · 0 €"]
   subgraph NSPEC["🛠️ Complément Nata — petit volume"]
     NS["Codes d'accès · presta habituel&#10;n° WhatsApp prestas&#10;import léger / appris"]
   end
@@ -310,7 +310,7 @@ flowchart LR
   AIR --> CM
   BOOK --> CM
   VRBO --> CM
-  CM -- "logements · réservations&#10;voyageurs · turnovers" --> AGENT
+  CM -- "logements · turnovers&#10;(dates seules)" --> AGENT
   NS --> DB
   AGENT <--> DB
   GER <--> AGENT
@@ -336,31 +336,41 @@ flowchart LR
     <div class="sec-head">
       <h2>Le point clé</h2>
       <div class="t">Synchroniser l'existant — jamais ressaisir</div>
-      <div class="d">Le pitch, c'est <b>gagner du temps</b>. Donc on se branche sur ce qu'ils ont déjà (les OTA, via channel manager) et on récupère tout. Voilà ce qui alimente quoi.</div>
+      <div class="d">Le pitch, c'est <b>gagner du temps</b>. Donc on se branche sur ce qu'ils ont déjà (les OTA, via leur <b>export iCal</b>) et on récupère les rotations. Voilà ce qui alimente quoi.</div>
     </div>
     <table class="dtab">
       <thead><tr><th>Donnée</th><th>Source</th><th>Quand</th></tr></thead>
       <tbody>
         <tr>
-          <td><b>Logements</b><br>nom, adresse, capacité</td>
-          <td><span class="src auto">Channel manager → OTA</span></td>
+          <td><b>Logements</b><br>nom</td>
+          <td><span class="src auto">iCal → OTA (1 flux par annonce)</span></td>
           <td>À la connexion (auto, zéro saisie)</td>
         </tr>
         <tr>
-          <td><b>Réservations / turnovers</b><br>dates départ→arrivée, nb voyageurs, heures check-in/out</td>
-          <td><span class="src auto">Channel manager → OTA</span></td>
-          <td>En continu (temps réel)</td>
+          <td><b>Turnovers</b><br>départ → prochaine arrivée</td>
+          <td><span class="src auto">iCal → OTA</span></td>
+          <td>En continu (polling horaire)</td>
+        </tr>
+        <tr>
+          <td><b>Heures d'arrivée / départ</b><br>départ 11h · arrivée 15h</td>
+          <td><span class="src man">Politique par logement — pas dans l'iCal, et pas besoin : le gérant la connaît</span></td>
+          <td>Une fois, à l'onboarding</td>
         </tr>
         <tr>
           <td><b>Complément Nata</b><br>code d'accès, presta habituel / logement, n° WhatsApp prestas</td>
-          <td><span class="src man">Import léger ou appris à l'usage</span></td>
+          <td><span class="src man">Import léger ou appris — <b>aucune OTA ne les a</b></span></td>
           <td>Une fois / progressif (petit volume)</td>
+        </tr>
+        <tr>
+          <td><b>Nb de voyageurs</b><br>pour la checklist contextualisée</td>
+          <td><span class="src man">Tiroir 2 (channel manager) — pas dans l'iCal</span></td>
+          <td>Tiroir 2</td>
         </tr>
       </tbody>
     </table>
     <div class="keycall">
       <span class="ic">🎯</span>
-      <p><b>Le channel manager donne déjà le nb de voyageurs et les heures.</b> Donc la donnée n'est PAS le blocage. Le <b>tiroir 1</b> a tout ce qu'il faut : rotations (channel manager) + un petit complément Nata (codes, presta habituel). La <b>checklist contextualisée</b> reste tiroir 2 non pas faute de données, mais parce que le <b>moteur de checklist + preuve</b> est le gros du build. <span style="color:#047857">Décision d'archi : Nata = OTA via channel manager (pur tuyau), PAS de PMS.</span></p>
+      <p><b>Le tiroir 1 ne demande à l'OTA que des dates</b> — quels logements, quand ça se libère. L'iCal donne exactement ça, chez <b>100 % des clients</b>, à <b>0 €</b>, <b>sans débrancher leur outil existant</b>. Les heures = politique par logement. La <b>checklist contextualisée</b> reste tiroir 2 pour deux raisons : le <b>moteur checklist + preuve</b> est le gros du build, <b>et</b> le nb de voyageurs arrive avec le channel manager. <b>L'iCal sur-détecte</b> (un blocage proprio peut ressembler à un séjour) — c'est le <b>bon sens de l'erreur</b> : proposer un ménage en trop coûte un message au gérant, en rater un coûte le client. L'agent demande une fois, puis apprend. <span style="color:#047857">Décision d'archi (15/07) : tiroir 1 = iCal. Le channel manager passe au tiroir 2, avec le chat voyageur. Pas de PMS.</span></p>
     </div>
   </div>
 
@@ -369,11 +379,11 @@ flowchart LR
     <div class="sec-head">
       <h2>L'infra de base</h2>
       <div class="t">Les fiches qui font tourner l'agent</div>
-      <div class="d"><b>Deux origines bien distinctes.</b> Le <b>Logement</b> arrive <b>tout seul</b> du channel manager (adresse, capacité, voyageurs, dates). Le <b>Prestataire</b> et le <b>mapping « qui fait quoi »</b> ne sont nulle part dans l'OTA → c'est ça qu'on complète (une fois, puis Nata apprend).</div>
+      <div class="d"><b>Deux origines bien distinctes.</b> Le <b>Logement</b> arrive <b>tout seul</b> de l'iCal (nom + dates de rotation). Le <b>Prestataire</b>, le <b>mapping « qui fait quoi »</b> et les détails du logement (adresse, codes, heures) ne sont nulle part dans l'OTA → c'est ça qu'on complète (une fois, puis Nata apprend).</div>
     </div>
 
     <div class="srcleg">
-      <span><span class="stag auto">🔌 AUTO</span> synchronisé du channel manager — rien à taper</span>
+      <span><span class="stag auto">🔌 AUTO</span> synchronisé de l'iCal — rien à taper</span>
       <span><span class="stag todo">✍️ À COMPLÉTER</span> rempli une fois par toi, ou appris à l'usage</span>
     </div>
 
@@ -384,12 +394,13 @@ flowchart LR
         <div class="fhd">
           <span class="fav" style="background:#059669">🏠</span>
           <div><div class="fnm">Appt 4B Bastille</div><div class="fsub">Fiche logement</div></div>
-          <span class="origin a">🔌 vient de l'OTA + complété</span>
+          <span class="origin a">🔌 vient de l'iCal + complété</span>
         </div>
         <div class="fbody">
-          <div class="frow"><span class="fk">Adresse</span><span class="fv">12 Rue de la Roquette</span><span class="stag auto">🔌 auto</span></div>
-          <div class="frow"><span class="fk">Capacité</span><span class="fv">2 pièces · 4 voyageurs</span><span class="stag auto">🔌 auto</span></div>
+          <div class="frow"><span class="fk">Nom de l'annonce</span><span class="fv">Appt 4B Bastille</span><span class="stag auto">🔌 auto</span></div>
           <div class="frow"><span class="fk">Rotations</span><span class="fv">départ→arrivée, en continu</span><span class="stag auto">🔌 auto</span></div>
+          <div class="frow"><span class="fk">Adresse</span><span class="fv">12 Rue de la Roquette</span><span class="stag todo">✍️</span></div>
+          <div class="frow"><span class="fk">Heures</span><span class="fv">départ 11h · arrivée 15h</span><span class="stag todo">✍️</span></div>
           <div class="frow"><span class="fk">Code d'accès</span><span class="fv"><b>34B72</b> 🔒</span><span class="stag todo">✍️</span></div>
           <div class="frow"><span class="fk">Politique</span><span class="fv"><div class="ftypes"><span class="ft ong">Presta habituel</span><span class="ft">Pool</span></div></span><span class="stag todo">✍️</span></div>
           <div class="frow"><span class="fk">Presta habituel</span><span class="fv"><b>Marie</b> <span style="color:#9ca3af">(direct)</span></span><span class="stag todo">✍️</span></div>
@@ -422,8 +433,8 @@ flowchart LR
       <div class="cflow">
         <div class="cstep">
           <div class="cn">1</div>
-          <h5>🔌 Connexion channel manager</h5>
-          <p>Les logements arrivent <b>déjà remplis</b> : adresse, capacité, voyageurs, dates. Le parc se monte tout seul, zéro saisie.</p>
+          <h5>🔌 Le client colle ses liens iCal</h5>
+          <p>Les logements et leurs <b>rotations arrivent seuls</b>. Le parc se monte tout seul, zéro saisie. Un lien par annonce — <b>rien à autoriser, rien à débrancher</b>. En co-hôte : un message au proprio suffit.</p>
         </div>
         <div class="cstep">
           <div class="cn">2</div>
@@ -438,7 +449,7 @@ flowchart LR
       </div>
     </div>
 
-    <p class="note">Ces deux fiches = le <b>« complément Nata »</b> du schéma d'archi. <b>C'est le carburant du planner</b> : sans le mapping « 4B → Marie, sinon Sofia », Nata ne peut pas proposer à l'étape 2 du flow. Le logement, lui, ne coûte rien (channel manager).</p>
+    <p class="note">Ces deux fiches = le <b>« complément Nata »</b> du schéma d'archi. <b>C'est le carburant du planner</b> : sans le mapping « 4B → Marie, sinon Sofia », Nata ne peut pas proposer à l'étape 2 du flow. Le logement et ses rotations, eux, ne coûtent rien (iCal).</p>
   </div>
 
   <!-- APP — 3 VUES -->
@@ -660,8 +671,8 @@ flowchart TD
         <tr>
           <td><span class="fnum">05</span> <span class="fnm">Timeline / Perception</span><br><span class="g">voir les rotations arriver</span></td>
           <td><span class="lvl">perception</span></td>
-          <td class="c1">Turnovers synchronisés via channel manager + timeline <b>3 vues</b> (Planning / Kanban / Tableau)</td>
-          <td class="c2">Signaux de risque, Channex temps réel</td>
+          <td class="c1">Turnovers synchronisés via <b>iCal</b> + timeline <b>3 vues</b> (Planning / Kanban / Tableau)</td>
+          <td class="c2">Signaux de risque, <b>channel manager</b> temps réel</td>
         </tr>
         <tr>
           <td><span class="fnum">01</span> <span class="fnm">Smart Provider Assignment</span><br><span class="g">trouver + sécuriser le bon presta</span></td>
@@ -708,7 +719,7 @@ flowchart TD
       <h3>Planning + clôture légère</h3>
       <div class="sub">Voir les rotations (3 vues), assigner le bon presta (et gérer les ratés), confirmer sur WhatsApp, clôturer avec 1 photo.</div>
       <div class="tasks">
-        <div class="task"><div class="tx">Brancher le channel manager<small>Connexion OTA via Channex (ou équivalent) → logements + réservations + turnovers se synchronisent en auto. Zéro ressaisie. iCal/manuel en filet de secours.</small></div></div>
+        <div class="task"><div class="tx">Brancher l'iCal<small>Multi-canal (Airbnb + Booking + Vrbo) → logements + turnovers se synchronisent en auto. Zéro ressaisie, 0 €, rien à débrancher chez le client. Polling horaire + détection de rupture de lien (le jeton est régénérable par l'hôte → l'URL casse en silence). Saisie manuelle en filet.</small></div></div>
         <div class="task"><div class="tx">Compléter le « Nata-spécifique »<small>Le petit volume que l'OTA ne donne pas : codes d'accès, presta habituel par logement, n° WhatsApp des prestas. Import léger ou appris à l'usage.</small></div></div>
         <div class="task"><div class="tx">L'app — 3 vues<small>Planning (calendrier), Kanban (statut), Tableau (liste). Mêmes rotations, code couleur par statut.</small></div></div>
         <div class="task"><div class="tx">Le moteur d'assignation<small>Propose le presta connu, ou classe le pool. Gère refus / silence / pas de backup / escalade.</small></div></div>
@@ -719,7 +730,7 @@ flowchart TD
         <div class="task"><div class="tx">La clôture légère<small>« Fait + photo » → mission verte, dispo rouverte automatiquement.</small></div></div>
         <div class="task"><div class="tx">Les 2 garde-fous<small>Pas d'accès avant acceptation · pas de clôture sans photo.</small></div></div>
       </div>
-      <div class="par">▶️ <b>Dès le jour 1, en parallèle :</b> (1) lancer la validation du template WhatsApp chez Meta (~48 h à 2 semaines) ; (2) ouvrir le compte channel manager + clés API. <b>La tâche 1 (channel manager) est la plus lourde</b> — à attaquer en premier.</div>
+      <div class="par">▶️ <b>Dès le jour 1 :</b> lancer la validation du template WhatsApp chez Meta (~48 h à 2 semaines) — <b>c'est ça, le vrai délai incompressible du tiroir 1</b>. ⚠️ <b>2 tests de 15 min avant de coder l'iCal :</b> (a) chez un client <b>déjà équipé</b> d'un PMS, Airbnb <b>masque</b> le bouton d'export → le lien direct sort-il quand même ? (b) un <b>co-hôte</b> peut-il récupérer le lien, ou faut-il passer par le proprio ?</div>
     </div>
 
     <div class="tir t2">
@@ -730,7 +741,8 @@ flowchart TD
       <h3>Preuve forte + autonomie totale</h3>
       <div class="sub">On garde tout le tiroir 1 et on muscle : vraie preuve qualité, checklist intelligente, dispatch 100 % auto, plus de canaux.</div>
       <div class="tasks">
-        <div class="task"><div class="tx">Moteur de checklist contextualisée<small>Templates par logement, adaptés à la résa : 3 voyageurs → 3 serviettes (pain de Nicolas). La donnée voyageur est déjà là (channel manager) — ici on construit le moteur + l'exécution.</small></div></div>
+        <div class="task"><div class="tx">Brancher le channel manager<small>Beds24 pour le pilote → Channex à partir de ~28 logements (croisement des prix). Apporte le <b>nb de voyageurs</b>, les <b>heures réelles</b> et le <b>chat voyageur</b>. ⚠️ Évince le PMS du client s'il en a un (Airbnb : 1 seule app par compte) — d'où le tiroir 2, une fois le client acquis.</small></div></div>
+        <div class="task"><div class="tx">Moteur de checklist contextualisée<small>Templates par logement, adaptés à la résa : 3 voyageurs → 3 serviettes (pain de Nicolas). Le nb de voyageurs arrive avec le channel manager (tâche ci-dessus) — ici on construit le moteur + l'exécution.</small></div></div>
         <div class="task"><div class="tx">Preuve forte<small>GPS check-in obligatoire + photo par étape (pas juste 1 photo).</small></div></div>
         <div class="task"><div class="tx">Contrôle inventaire / linge<small>Détecte le manquant et le cassé (pain Angelika, Steve, Nicolas).</small></div></div>
         <div class="task"><div class="tx">Rapport de clôture complet<small>Horodatage, GPS, toutes les photos, notes + historique par presta/logement.</small></div></div>
