@@ -263,7 +263,7 @@
       <div class="lede"><b>Nata EST l'outil de planning.</b> Il tient les deux côtés dès le départ — intervenants (compétences, conformité, dispos) <b>et</b> clients (besoins/créneaux) — construit le planning, et gère l'urgence et le remplacement. <b>La donnée est créée dans Nata, jamais importée : on ne se branche sur aucun logiciel métier.</b></div>
       <div class="chips">
         <span class="chip b1"><span class="dot"></span>Donnée native · zéro connexion</span>
-        <span class="chip b2">V1 shippable · ~6 semaines</span>
+        <span class="chip b2">V1 shippable · ~1 mois</span>
         <span class="chip">Doc de cadrage · pivot services de proximité · 10 interviews</span>
       </div>
     </div>
@@ -514,7 +514,7 @@ flowchart TD
   <div class="sec">
     <div class="sec-head">
       <h2>Plan de construction</h2>
-      <div class="t">6 semaines — et une semaine 0 sans code</div>
+      <div class="t">~1 mois — et une semaine 0 sans code</div>
     </div>
 
     <div class="tir t1">
@@ -528,18 +528,16 @@ flowchart TD
 
     <div class="tir t1">
       <div class="top">
-        <span class="badge">Semaines 1 → 6</span>
+        <span class="badge">Semaines 1 → 4</span>
         <span class="dur">V1 shippable · 1–2 devs</span>
       </div>
       <h3>Le build, en réemployant le socle Nata STR</h3>
       <div class="sub"><em>logement → site · ménage → créneau · prestataire → intervenant · groupe WhatsApp → même canal.</em> Ce qu'on ajoute vraiment : 3 champs (étiquettes, date d'expiration, dispos) et 1 boucle.</div>
       <div class="tasks">
-        <div class="task"><div class="tx">Modèle de données (5 objets) + collecte des deux côtés (vivier : liste one-shot ; besoins clients : dictés) + création de créneaux <small>Semaine 1 · la donnée naît dans Nata, pas d'interface, juste le moteur et WhatsApp</small></div></div>
-        <div class="task"><div class="tx">La boucle de sollicitation — le cœur <small>Semaine 2 · vagues, premier oui gagne, cascade, timeout, escalade avec raison</small></div></div>
-        <div class="task"><div class="tx">Dispos en langage naturel + re-confirmation à J-X + règles de récurrence <small>Semaine 3 · fabrication de créneaux à l'avance</small></div></div>
-        <div class="task"><div class="tx">Vue web (lecture) : trous par urgence + taux d'occupation + barre agent <small>Semaine 4</small></div></div>
-        <div class="task"><div class="tx">Pilote réel chez un client sécurité (contrainte la plus dure) <small>Semaine 5</small></div></div>
-        <div class="task"><div class="tx">Corrections + 2ᵉ pilote sur une autre verticale (garde d'enfants ou seniors) <small>Semaine 6</small></div></div>
+        <div class="task"><div class="tx">Modèle de données (5 objets) + collecte des deux côtés (vivier : liste one-shot ; besoins clients : dictés) + création de créneaux + collecte des dispos <small>Semaine 1 · la donnée naît dans Nata, pas d'interface, juste le moteur et WhatsApp</small></div></div>
+        <div class="task"><div class="tx">La boucle de sollicitation — le cœur <small>Semaine 2 · matching (filtres durs), vagues, premier oui gagne, cascade, timeout, escalade avec raison</small></div></div>
+        <div class="task"><div class="tx">Conformité (blocage si expiré) + vue web (trous par urgence + taux d'occupation) + barre agent <small>Semaine 3</small></div></div>
+        <div class="task"><div class="tx">Pilote réel chez un client sécurité événementiel (contrainte la plus dure) + corrections <small>Semaine 4</small></div></div>
       </div>
     </div>
 

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nata · V2 Smart Staffing — Planning récurrent</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --brand:#059669; --brand-700:#047857; --brand-50:#ECFDF5; --brand-100:#D1FAE5;
+    --ink:#111827; --c2:#374151; --c3:#4b5563; --c4:#6b7280; --c5:#9ca3af;
+    --line:#e5e7eb; --line2:#f3f4f6; --bg:#ffffff; --soft:#f9fafb;
+    --amber:#b45309; --amber-bg:#fef3c7; --amber-line:#fde68a;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --blue:#1d4ed8; --blue-bg:#eff6ff;
+    --slate:#0f172a; --wabg:#efe7de;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:48px 28px 110px}
+  h1{font-size:34px;letter-spacing:-.025em;margin:0 0 10px;line-height:1.1}
+  h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-700);margin:0 0 4px}
+  .sec{margin-top:60px}
+  .sec-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+  .sec-head .t{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+  .sec-head .d{color:var(--c4);font-size:14px;margin-top:4px;max-width:780px}
+  p{margin:0 0 12px}
+  b,strong{font-weight:650}
+  .note{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:16px}
+  .logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(155deg,var(--brand),var(--brand-700));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+  .lede{color:var(--c3);font-size:16.5px;max-width:730px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--c3);background:#fff;display:inline-flex;align-items:center;gap:6px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .chip.b1{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-700)}
+  .chip.b2{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+
+  /* statement */
+  .statement{background:var(--slate);color:#fff;border-radius:18px;padding:28px 32px}
+  .statement .big{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .statement .big em{color:#6ee7b7;font-style:normal}
+  .statement .sub{color:#cbd5e1;font-size:14.5px;margin-top:12px}
+
+  /* diagram */
+  .diagram{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 18px;overflow-x:auto}
+  .mermaid{display:flex;justify-content:center}
+
+  /* data table */
+  .dtab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .dtab th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--c5);text-align:left;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .dtab td{font-size:13px;color:var(--c2);padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .dtab tr:last-child td{border-bottom:0}
+  .dtab td b{color:var(--ink)}
+  .src{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .src.man{background:var(--blue-bg);color:var(--blue)}
+  .src.auto{background:var(--brand-50);color:var(--brand-700)}
+  .src.t2{background:var(--amber-bg);color:var(--amber)}
+  .keycall{display:flex;gap:11px;align-items:flex-start;background:var(--brand-50);border:1px solid var(--brand-100);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .keycall .ic{font-size:19px}
+  .keycall p{margin:0;font-size:13.5px;color:#065f46}
+
+  /* features mapping */
+  .ftab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ftab th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:11px 13px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .ftab th.t1{color:var(--brand-700)} .ftab th.t2{color:var(--amber)}
+  .ftab td{font-size:12.5px;color:var(--c2);padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .ftab tr:last-child td{border-bottom:0}
+  .ftab .fnm{font-weight:650;color:var(--ink)}
+  .ftab .fnum{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--c4)}
+  .ftab .lvl{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line2);color:var(--c4)}
+  .ftab td.c1{background:rgba(5,150,105,.06)}
+  .ftab td.c2{background:rgba(180,83,9,.05)}
+  .ftab .g{color:var(--c4);font-weight:400}
+
+  /* WINDOW / app */
+  .win{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 12px 40px -18px rgba(0,0,0,.22)}
+  .win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .win-bar .d{width:11px;height:11px;border-radius:50%}
+  .win-bar .url{margin-left:12px;font-size:11.5px;color:var(--c4);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+  .tabs{display:flex;gap:4px;padding:9px 14px 0;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .tab{font-size:12.5px;font-weight:600;color:var(--c4);padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;cursor:default}
+  .tab.on{background:#fff;color:var(--brand-700);border-color:var(--line)}
+  .app{display:grid;grid-template-columns:150px 1fr}
+  .side{background:#fafafa;border-right:1px solid var(--line);padding:14px 10px}
+  .side .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:2px 6px 16px}
+  .side .blogo{width:22px;height:22px;border-radius:6px;background:linear-gradient(155deg,var(--brand),var(--brand-700));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .nav a{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--c3);padding:8px 10px;border-radius:8px;text-decoration:none;margin-bottom:2px}
+  .nav a.on{background:var(--brand-50);color:var(--brand-700);font-weight:650}
+  .main{padding:16px 18px;display:flex;flex-direction:column;min-height:330px}
+  .main .ph{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c5)}
+  .main .pt{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:2px 0 14px}
+
+  /* planning timeline */
+  .timehdr{display:grid;grid-template-columns:120px 1fr;font-size:10px;color:var(--c5);margin-bottom:4px}
+  .ticks{display:flex;justify-content:space-between}
+  .planrow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0;padding:6px 0;border-top:1px solid var(--line2)}
+  .planrow:first-of-type{border-top:0}
+  .plname{font-size:12px;font-weight:600;color:var(--c2);padding-right:8px}
+  .track{position:relative;height:24px;background:var(--line2);border-radius:6px}
+  .blk{position:absolute;top:0;height:24px;border-radius:6px;font-size:10.5px;font-weight:600;display:flex;align-items:center;padding:0 8px;color:#fff;white-space:nowrap;overflow:hidden}
+  .blk.done{background:var(--brand)}
+  .blk.prog{background:var(--blue)}
+  .blk.open{background:#d97706;outline:2px solid #fbbf24;outline-offset:1px}
+
+  /* agent bar */
+  .agentbar{margin-top:auto;border:1px solid var(--brand-100);background:var(--brand-50);border-radius:11px;padding:11px 13px}
+  .agentbar .who{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--brand-700);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .agentbar .msg{font-size:12.5px;color:var(--c2)}
+  .agentbar .acts{display:flex;gap:7px;margin-top:9px}
+  .abtn{font-size:11.5px;font-weight:650;padding:5px 12px;border-radius:7px;border:1px solid var(--brand);background:var(--brand);color:#fff}
+  .abtn.ghost{background:#fff;color:var(--brand-700)}
+
+  /* mini views */
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .miniwin{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .minihd{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#f3f4f6;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;color:var(--c3)}
+  .minihd .on{color:var(--brand-700)}
+  .minibody{padding:12px}
+  /* kanban */
+  .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kcol .kh{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .kcol .kh .kd{width:7px;height:7px;border-radius:50%}
+  .kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:11px;color:var(--c2);box-shadow:0 1px 1px rgba(0,0,0,.03)}
+  .kcard b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:1px}
+  .kcard .who{color:var(--c4)}
+  /* table mini */
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl th{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+  .tbl td{font-size:11px;color:var(--c2);padding:6px;border-bottom:1px solid var(--line2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .st{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px}
+  .st.done{background:var(--brand-50);color:var(--brand-700)}
+  .st.prog{background:var(--blue-bg);color:var(--blue)}
+  .st.open{background:var(--amber-bg);color:var(--amber)}
+
+  .mockcap{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* phone */
+  .phone{width:300px;margin:0 auto;border:9px solid #111827;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 16px 44px -18px rgba(0,0,0,.4)}
+  .wahead{background:#075e54;color:#fff;padding:13px 14px 11px;display:flex;align-items:center;gap:10px}
+  .wahead .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(155deg,var(--brand),var(--brand-700));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .wahead .nm{font-size:14px;font-weight:650;line-height:1.1}
+  .wahead .stt{font-size:10.5px;color:#bfe6df}
+  .wabody{background:var(--wabg);padding:13px 11px 16px;min-height:430px;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+  .wb{max-width:80%;padding:7px 10px;border-radius:9px;font-size:12.5px;line-height:1.4;margin-bottom:9px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .wb.in{background:#fff;border-top-left-radius:2px;color:#111}
+  .wb.out{background:#dcf8c6;border-top-right-radius:2px;margin-left:auto;color:#111}
+  .wb .tm{font-size:9.5px;color:#94a3b8;text-align:right;margin-top:3px}
+  .wabtns{display:flex;flex-direction:column;gap:5px;margin:-2px 0 9px}
+  .wabtn{background:#fff;border:1px solid #e5e7eb;border-radius:8px;text-align:center;padding:8px;font-size:12.5px;font-weight:600;color:#1d9bf0}
+  .wsys{text-align:center;font-size:10.5px;color:#5b6b7b;background:#fff7d6;border-radius:7px;padding:5px 9px;margin:0 auto 9px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .wawrap{max-width:340px;margin:0 auto}
+
+  /* panels */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:13px;background:#fff;padding:18px 20px}
+  .panel.green{border-color:var(--brand-100);background:var(--brand-50)}
+  .panel.red{border-color:var(--red-line);background:var(--red-bg)}
+  .panel h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .panel.green h4{color:var(--brand-700)} .panel.red h4{color:var(--red)}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{font-size:13px;color:var(--c2);padding:6px 0 6px 22px;position:relative;border-top:1px solid rgba(0,0,0,.05)}
+  .panel li:first-child{border-top:0}
+  .panel li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%}
+  .panel.green li:before{background:var(--brand)} .panel.red li:before{background:var(--red)}
+  .panel li b{color:var(--ink)}
+
+  /* topologies */
+  .topos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .topo{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px}
+  .topo .th{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .topo .ti{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--soft);border:1px solid var(--line)}
+  .topo h4{margin:0;font-size:14px}
+  .topo .who{font-size:11px;color:var(--c5);margin:2px 0 9px}
+  .topo p{margin:0;font-size:12.5px;color:var(--c3)}
+  .topo .dl{font-weight:650;color:var(--c2)}
+
+  /* tiroirs */
+  .tir{border-radius:16px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+  .tir.t1{border-color:var(--brand-100);background:linear-gradient(180deg,var(--brand-50),#fff 30%)}
+  .tir.t2{border-color:var(--amber-line);background:linear-gradient(180deg,var(--amber-bg),#fff 30%)}
+  .tir .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .tir .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .tir.t1 .badge{background:var(--brand);color:#fff} .tir.t2 .badge{background:var(--amber);color:#fff}
+  .tir .dur{font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;border:1px solid}
+  .tir.t1 .dur{color:var(--brand-700);border-color:var(--brand-100);background:#fff}
+  .tir.t2 .dur{color:var(--amber);border-color:var(--amber-line);background:#fff}
+  .tir h3{margin:2px 0 4px;font-size:20px;letter-spacing:-.01em}
+  .tir .sub{font-size:13.5px;color:var(--c3);margin-bottom:16px}
+  .task{display:flex;gap:13px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)}
+  .task:before{counter-increment:tk;content:counter(tk);flex:0 0 26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .tir.t1 .tasks{counter-reset:tk} .tir.t2 .tasks{counter-reset:tk}
+  .tir.t1 .task:before{background:var(--brand);color:#fff} .tir.t2 .task:before{background:var(--amber);color:#fff}
+  .task .tx{font-size:14px;color:var(--ink);font-weight:600}
+  .task .tx small{display:block;font-weight:400;color:var(--c4);font-size:12.5px;margin-top:2px}
+  .par{font-size:12px;color:var(--c4);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin-top:14px}
+
+  /* surfaces */
+  .surfs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .surf{border:1px solid var(--line);border-radius:13px;background:#fff;padding:17px}
+  .surf .si{font-size:21px;margin-bottom:7px}
+  .surf h4{margin:0 0 5px;font-size:14.5px}
+  .surf p{margin:0;font-size:12.5px;color:var(--c3)}
+
+  .foot{margin-top:70px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--c5)}
+
+  /* fiches config */
+  .fiches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fiche{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+  .fiche .fhd{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:var(--soft)}
+  .fiche .fav{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;flex-shrink:0}
+  .fiche .fnm{font-weight:700;font-size:15px;line-height:1.15}
+  .fiche .fsub{font-size:11.5px;color:var(--c4)}
+  .ftype{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .ftype.soc{background:var(--blue-bg);color:var(--blue)}
+  .ftype.dir{background:var(--brand-50);color:var(--brand-700)}
+  .fbody{padding:12px 15px}
+  .frow{display:grid;grid-template-columns:108px 1fr auto;gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px;align-items:center}
+  .frow:first-child{border-top:0}
+  .fk{color:var(--c5);font-size:11.5px}
+  .fv{color:var(--c2)}
+  .fv b{color:var(--ink)}
+  .stag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
+  .stag.auto{background:#eff6ff;color:#1d4ed8}
+  .stag.todo{background:#fef3c7;color:#b45309}
+  .srcleg{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:12.5px;color:var(--c4)}
+  .srcleg span{display:inline-flex;align-items:center;gap:7px}
+  .origin{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .origin.a{background:#eff6ff;color:#1d4ed8}
+  .origin.t{background:#fef3c7;color:#b45309}
+  .cflow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .cstep{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;position:relative}
+  .cstep .cn{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .cstep h5{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .cstep p{margin:0;font-size:12px;color:var(--c3)}
+  .carr{display:none}
+  .lchips{display:flex;flex-wrap:wrap;gap:5px}
+  .lchip{font-size:11px;background:var(--line2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--c3)}
+  .ftypes{display:flex;gap:6px;flex-wrap:wrap}
+  .ftypes .ft{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--c4)}
+  .ftypes .ft.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue);font-weight:600}
+  .ftypes .ft.ong{border-color:var(--brand);background:var(--brand-50);color:var(--brand-700);font-weight:600}
+
+  @media (max-width:820px){
+    .two,.topos,.surfs,.minis,.fiches{grid-template-columns:1fr}
+    .kan{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div class="logo">N</div>
+    <div>
+      <h1>V2 — Fabriquer le planning récurrent</h1>
+      <div class="lede"><b>Le même moteur que la V1, mais proactif.</b> Au lieu d'attendre qu'un trou apparaisse, Nata <b>génère les créneaux récurrents à l'avance</b> (planning hebdo / année) et propose qui met où. Une <b>absence</b> sur un créneau récurrent redevient un <b>créneau à couvrir → la boucle V1</b>.</div>
+      <div class="chips">
+        <span class="chip b1"><span class="dot"></span>Réutilise le moteur V1</span>
+        <span class="chip b2">V2 · ~1 mois</span>
+        <span class="chip">Prérequis : V1 · cibles : planning stable</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPE -->
+  <div class="sec">
+    <div class="statement">
+      <div class="big">La V1 <em>réagit</em> (un trou apparaît → on le comble). La V2 <em>anticipe</em> : elle <em>construit le planning récurrent</em> à l'avance et le maintient.</div>
+      <div class="sub">Le planning récurrent existe déjà partout — Magali le fige pour l'année, Anne-Sophie tourne en semaines A/B, Majid signe sur 12 mois. <b>Personne ne veut le refaire à la main.</b> La V2 le pose une fois (matching compétence × dispo sur toute la période), puis toute perturbation (absence, congé) <b>retombe dans la boucle V1</b>. Un seul moteur, deux régimes.</div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Vue technique</h2>
+      <div class="t">Le schéma d'architecture (V2)</div>
+      <div class="d">On ajoute une seule brique : le <b>générateur de récurrence</b>. Les <b>besoins récurrents</b> (des règles) fabriquent les créneaux à l'avance. Tout le reste — matching, sollicitation, WhatsApp — est <b>identique à la V1</b>.</div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  BR["🔁 Besoins récurrents&#10;règles : maths mercredi 17h&#10;semaines A / B · année scolaire"]
+  GEN["⚙️ Générateur de créneaux&#10;fabrique à l'avance"]
+  DB[("Base&#10;Intervenants · Créneaux")]
+  AGENT["🧠 Agent + moteur V1&#10;matching · sollicitation"]
+  PLAN["👤 Planificateur — Web"]
+  WA["💬 WhatsApp 1:1"]
+  INTER["🧑‍🔧 Intervenant"]
+
+  BR --> GEN --> DB
+  DB <--> AGENT
+  PLAN <--> AGENT
+  AGENT --> WA --> INTER
+  INTER --> WA --> AGENT
+
+  classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef new fill:#FEF3C7,stroke:#FDE68A,color:#92400E;
+  classDef ext fill:#EFF6FF,stroke:#DBEAFE,color:#1E3A8A;
+  class AGENT,DB nata;
+  class BR,GEN new;
+  class WA ext;
+      </pre>
+    </div>
+    <p class="note">La brique <b>en jaune</b> est le seul ajout V2. Le <b>Créneau</b> et la <b>Sollicitation</b> sont les mêmes objets qu'en V1 — c'est pour ça que la V2 tient en 1 mois.</p>
+  </div>
+
+  <!-- CE QUE LA V2 AJOUTE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le périmètre</h2>
+      <div class="t">Ce que la V2 ajoute — 5 fonctionnalités</div>
+      <div class="d">On ne retouche pas la boucle V1. On ajoute la couche « planning posé à l'avance » au-dessus.</div>
+    </div>
+    <table class="dtab">
+      <thead><tr><th>Fonctionnalité</th><th>Ce que ça fait</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td><b>Besoin récurrent</b></td><td>Une règle (jour/heure, semaines A/B, année scolaire, vacances exclues) qui fabrique les créneaux à l'avance.</td><td><span class="src auto">Nouveau V2</span></td></tr>
+        <tr><td><b>Matching en amont</b></td><td>Propose qui met sur quel créneau pour toute la période — croise compétence × dispo, en une passe.</td><td><span class="src auto">Nouveau V2</span></td></tr>
+        <tr><td><b>Re-confirmation à J-X</b></td><td>Vérifie que le créneau récurrent tient (« toujours dispo mercredi ? ») avant l'échéance.</td><td><span class="src auto">Nouveau V2</span></td></tr>
+        <tr><td><b>Exceptions</b></td><td>Absence / congé sur un créneau récurrent → le créneau redevient ponctuel → <b>boucle V1</b>.</td><td><span class="src t2">Réutilise V1</span></td></tr>
+        <tr><td><b>Vue planning récurrent</b></td><td>La grille de la semaine / année, trous mis en évidence.</td><td><span class="src auto">Nouveau V2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FLOW -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le cœur</h2>
+      <div class="t">Le flow — poser le planning, puis absorber les perturbations</div>
+      <div class="d">La V2 pose le récurrent en amont ; dès qu'il casse, on retombe dans la V1.</div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TD
+  A["🔁 Besoin récurrent créé&#10;(ex : maths, mercredi 17h, année)"] --> B["Génère les créneaux à l'avance"]
+  B --> C["Matching en amont&#10;propose l'intervenant par créneau"]
+  C --> D{"Planificateur valide ?"}
+  D -->|Oui| E["Créneaux récurrents fixés + envoyés"]
+  E --> F{"Absence / congé signalé ?"}
+  F -->|Non| H["✅ Planning tient tout seul"]
+  F -->|Oui| G["Le créneau redevient à couvrir&#10;→ boucle V1 (remplacement)"]
+
+  classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef v1 fill:#EFF6FF,stroke:#DBEAFE,color:#1E3A8A;
+  class E,H nata;
+  class G v1;
+      </pre>
+    </div>
+    <p class="note"><b>⚡ La bascule</b> : une absence ne « casse » pas le planning — elle génère un créneau ponctuel qui part dans la même boucle de sollicitation que la V1. Zéro code en double.</p>
+  </div>
+
+  <!-- MOCKUP APP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Surface 1</h2>
+      <div class="t">Le planificateur — la semaine type, posée une fois</div>
+      <div class="d">Vue <b>planning récurrent</b> : qui intervient, où, chaque semaine. Ce qui est vert est réglé pour toute la période ; l'agent ne remonte que ce qui casse.</div>
+    </div>
+    <div class="win">
+      <div class="win-bar">
+        <span class="d" style="background:#f87171"></span><span class="d" style="background:#fbbf24"></span><span class="d" style="background:#34d399"></span>
+        <span class="url">app.nata.fr/recurrent</span>
+      </div>
+      <div class="tabs">
+        <span class="tab">À couvrir</span><span class="tab on">Semaine type</span><span class="tab">Vivier</span>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="brand"><span class="blogo">N</span>Nata</div>
+          <div class="nav">
+            <a>🕳️ À couvrir <span style="margin-left:auto;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px">1</span></a>
+            <a class="on">🔁 Semaine type</a>
+            <a>📇 Vivier</a>
+            <a>📊 Occupation</a>
+          </div>
+          <div style="margin-top:18px;padding:10px;background:#ECFDF5;border:1px solid #D1FAE5;border-radius:9px">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#047857">Récurrent posé</div>
+            <div style="font-size:22px;font-weight:800;color:#065f46;margin-top:2px">96 %</div>
+            <div style="font-size:10.5px;color:#059669">1 créneau à recouvrir</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="ph">Planning récurrent · semaine A</div>
+          <div class="pt">Soutien scolaire — matching posé pour l'année</div>
+
+          <table class="tbl">
+            <thead><tr><th>Élève / créneau</th><th>Matière</th><th>Intervenant</th><th>État</th></tr></thead>
+            <tbody>
+              <tr><td><b>Lun. 17h</b></td><td>Maths 3e</td><td>Léa M.</td><td><span class="st done">récurrent</span></td></tr>
+              <tr><td><b>Mar. 18h</b></td><td>Physique 1re</td><td>Karim B.</td><td><span class="st done">récurrent</span></td></tr>
+              <tr><td><b>Mer. 14h</b></td><td>Français 4e</td><td>Nadia S.</td><td><span class="st done">récurrent</span></td></tr>
+              <tr><td><b>Jeu. 17h</b></td><td>Maths 2nde</td><td>— Léa absente</td><td><span class="st open">à recouvrir</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="agentbar">
+            <div class="who">🤖 Nata</div>
+            <div class="msg">Léa est en congé du 12 au 19. Ses 4 créneaux récurrents : j'ai <b>reconfirmé 3 remplaçants compétents</b>. Reste <b>jeudi 17h (Maths 2nde)</b> — je sollicite Karim, qui a la dispo et déjà eu cet élève ?</div>
+            <div class="acts"><span class="abtn">Solliciter Karim</span><span class="abtn ghost">Voir les dispos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">Maquette — le planning récurrent est <b>posé une fois</b> ; l'agent ne dérange le planificateur que sur la seule perturbation, qu'il traite avec la boucle V1.</div>
+  </div>
+
+  <!-- MOCKUP WHATSAPP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Surface 2</h2>
+      <div class="t">L'intervenant — poser sa récurrence, signaler une absence</div>
+      <div class="d">Au démarrage, l'agent confirme le créneau récurrent. En cours d'année, l'intervenant signale une absence en écrivant normalement — l'agent bascule seul en remplacement.</div>
+    </div>
+    <div class="wawrap">
+      <div class="phone">
+        <div class="wahead">
+          <div class="av">N</div>
+          <div><div class="nm">Nata · Cours-Ado</div><div class="stt">en ligne</div></div>
+        </div>
+        <div class="wabody">
+          <div class="wb in">Bonjour Léa 👋 Pour l'année : <b>Maths 2nde, tous les jeudis 17h</b> (élève : Tom, 3e). Ça te va en récurrent ?<div class="tm">09:02</div></div>
+          <div class="wabtns">
+            <div class="wabtn">✅ Oui, chaque jeudi</div>
+            <div class="wabtn">🗓️ Voir d'autres créneaux</div>
+          </div>
+          <div class="wb out">Oui, chaque jeudi 👍<div class="tm">09:03</div></div>
+          <div class="wsys">🔁 Créneau récurrent posé jusqu'en juin</div>
+          <div class="wb out">Par contre je serai absente du 12 au 19<div class="tm">09:03</div></div>
+          <div class="wb in">Noté 🙏 Je m'occupe de tes 4 créneaux de la semaine — tu n'as rien à faire. Bon repos !<div class="tm">09:03</div></div>
+          <div class="wsys">↪️ 4 créneaux repassés en « à couvrir » → boucle de remplacement lancée</div>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">La même conversation sert à <b>poser</b> le récurrent et à <b>déclencher</b> le remplacement — l'intervenant ne voit qu'un fil WhatsApp, pas deux outils.</div>
+  </div>
+
+  <!-- PLAN DE CONSTRUCTION -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Plan de construction</h2>
+      <div class="t">~1 mois — au-dessus de la V1</div>
+    </div>
+    <div class="tir t1">
+      <div class="top">
+        <span class="badge">Semaines 1 → 4</span>
+        <span class="dur">V2 · réutilise la boucle V1</span>
+      </div>
+      <h3>Le build</h3>
+      <div class="sub">La V1 est le prérequis. On ajoute la couche récurrence, pas un nouveau produit.</div>
+      <div class="tasks">
+        <div class="task"><div class="tx">Objet « Besoin récurrent » + générateur de créneaux <small>Semaine 1 · règles jour/heure, semaines A/B, vacances scolaires exclues</small></div></div>
+        <div class="task"><div class="tx">Matching en amont (proposition d'un intervenant par créneau) + validation planificateur <small>Semaine 2</small></div></div>
+        <div class="task"><div class="tx">Re-confirmation à J-X + gestion des exceptions (bascule vers la boucle V1) + vue planning récurrent <small>Semaine 3</small></div></div>
+        <div class="task"><div class="tx">Pilote (soutien scolaire ou garde d'enfants) + corrections <small>Semaine 4</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GARDE-FOUS + HORS V2 -->
+  <div class="sec">
+    <div class="two">
+      <div class="panel green">
+        <h4>🔒 Ce qu'on garantit</h4>
+        <ul>
+          <li>Le récurrent est <b>proposé</b>, le planificateur <b>valide</b> — il garde la main sur l'année.</li>
+          <li>Toute perturbation retombe dans la boucle V1 (mêmes garde-fous : conformité à la date, accès après acceptation).</li>
+          <li>Re-confirmation avant échéance pour éviter les créneaux « morts ».</li>
+        </ul>
+      </div>
+      <div class="panel red">
+        <h4>🚫 Hors V2 (à assumer)</h4>
+        <ul>
+          <li>Optimisation globale multi-contraintes (le solveur « parfait »).</li>
+          <li>Paie · facturation · télégestion.</li>
+          <li>Gestion fine des conventions collectives (avertissement seulement).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIBLAGE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Go-to-market</h2>
+      <div class="t">Cibles — les métiers à planning stable</div>
+    </div>
+    <div class="surfs">
+      <div class="surf"><div class="si">📚</div><h4>Soutien scolaire</h4><p>Matching figé pour l'année (Magali). Le créneau ne bouge pas — c'est le terrain idéal du récurrent.</p></div>
+      <div class="surf"><div class="si">🧸</div><h4>Garde d'enfants</h4><p>Planning 12 mois (Majid, Nathan). Récurrence forte + remplacements ponctuels.</p></div>
+      <div class="surf"><div class="si">👵</div><h4>Seniors / aide à domicile</h4><p>Tournées A/B (Anne-Sophie). Le récurrent structure la semaine, la V1 gère les trous.</p></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Nata · V2 Smart Staffing — Fabriquer le planning récurrent · réutilise le moteur de la V1 · document de travail interne.
+  </div>
+
+</div>
+<script>
+  mermaid.initialize({startOnLoad:true, theme:'base', themeVariables:{
+    fontFamily:'Inter, sans-serif', fontSize:'14px',
+    primaryColor:'#ffffff', primaryBorderColor:'#d1d5db', primaryTextColor:'#111827',
+    lineColor:'#9ca3af', secondaryColor:'#f9fafb', tertiaryColor:'#f3f4f6'
+  }});
+</script>
+</body>
+</html>
