@@ -260,10 +260,10 @@
     <div class="logo">N</div>
     <div>
       <h1>MVP V1 — Smart Staffing : le planning qui détient sa propre donnée</h1>
-      <div class="lede"><b>Nata EST l'outil de planning.</b> Il tient les deux côtés dès le départ — intervenants (compétences, conformité, dispos) <b>et</b> clients (besoins/créneaux) — construit le planning, et gère l'urgence et le remplacement. <b>La donnée est créée dans Nata, jamais importée : on ne se branche sur aucun logiciel métier.</b></div>
+      <div class="lede"><b>Nata EST l'outil de planning — un agent conversationnel des deux côtés.</b> L'agent <b>collecte côté clients</b> (besoins, changements) <b>et côté intervenants</b> (dispos, compétences, conformité) sur WhatsApp, construit le planning, et comble les trous tout seul. <b>La donnée est créée dans Nata, jamais importée : zéro connexion à un logiciel métier.</b></div>
       <div class="chips">
-        <span class="chip b1"><span class="dot"></span>Donnée native · zéro connexion</span>
-        <span class="chip b2">V1 shippable · ~1 mois</span>
+        <span class="chip b1"><span class="dot"></span>Agent client + intervenant · donnée native</span>
+        <span class="chip b2">V1 shippable · ~5-6 semaines</span>
         <span class="chip">Doc de cadrage · pivot services de proximité · 10 interviews</span>
       </div>
     </div>
@@ -287,33 +287,17 @@
     <div class="diagram">
       <pre class="mermaid">
 flowchart LR
-  subgraph IN["📥 Les deux côtés — collectés par l'agent, donnée native"]
-    VIV["📇 Côté intervenants&#10;nom · tél · compétences · conformité · dispos&#10;liste one-shot puis conversation"]
-    SITE["🏢 Côté clients&#10;besoins : créneaux · qualif exigée&#10;dicté par le planificateur ou par l'agent"]
-    DISPO["💬 Dispos&#10;maintenues en langage naturel&#10;sur WhatsApp"]
-  end
-  subgraph NATA["🧠 Nata"]
-    AGENT["Agent + moteur déterministe&#10;(intersection d'ensembles)"]
-    DB[("Base&#10;Intervenants · Sites · Créneaux · Sollicitations")]
-  end
-  PLAN["👤 Planificateur — Web app"]
-  WA["💬 WhatsApp 1:1"]
-  INTER["🧑‍🔧 Intervenant / vacataire"]
-
-  VIV --> DB
-  SITE --> DB
-  DISPO --> WA --> AGENT
-  AGENT <--> DB
-  PLAN <--> AGENT
-  AGENT --> WA --> INTER
-  INTER --> WA --> AGENT
+  CLI["🙋 Client&#10;besoins · changements"] <--> WAC["💬 WhatsApp client"]
+  WAC <--> AGENT["🧠 Agent (LLM)&#10;+ moteur déterministe"]
+  AGENT <--> WAI["💬 WhatsApp intervenant"]
+  WAI <--> INTER["🧑‍🔧 Intervenant / vacataire"]
+  AGENT <--> DB[("Base native&#10;Intervenants · Clients · Besoins · Créneaux")]
+  PLAN["👤 Planificateur — Web"] <--> AGENT
 
   classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
   classDef ext fill:#EFF6FF,stroke:#DBEAFE,color:#1E3A8A;
-  classDef set fill:#FEF3C7,stroke:#FDE68A,color:#92400E;
   class AGENT,DB nata;
-  class WA ext;
-  class VIV,SITE,DISPO set;
+  class WAC,WAI ext;
       </pre>
     </div>
     <p class="note">Le <b>moteur de matching</b> = <b>code déterministe</b> (une intersection d'ensembles : conformes ∩ compétents ∩ dispos, puis classement). Le <b>LLM</b> = juste l'interface : comprendre le planificateur (« il me faut un SSIAP1 samedi à Bercy »), formuler les messages, lire les réponses. Coût ≈ centimes/jour.</p>
@@ -341,12 +325,12 @@ flowchart LR
         <tr>
           <td><b>Client / Site</b></td>
           <td>Nom, adresse, étiquettes exigées, contact, mode de prise de besoin (piloté / conversationnel)</td>
-          <td><span class="src man">Contrat dicté ou import léger — 5 lignes</span></td>
+          <td><span class="src auto">Recueilli par l'agent client (WhatsApp) — amorçage léger</span></td>
         </tr>
         <tr>
           <td><b>Besoin</b></td>
           <td>Une règle récurrente, ou un ponctuel. Fabrique des créneaux.</td>
-          <td><span class="src auto">Créé dans Nata</span></td>
+          <td><span class="src auto">Recueilli par l'agent côté client (ou dicté)</span></td>
         </tr>
         <tr>
           <td><b>Créneau</b></td>
@@ -510,11 +494,37 @@ flowchart TD
     <div class="mockcap">Diffusion <b>ciblée</b> — uniquement aux gens conformes, compétents et déclarés dispos — au lieu du message balancé dans le groupe. Premier qui accepte prend ; relance auto si silence ; escalade si personne.</div>
   </div>
 
+  <!-- MOCKUP CLIENT -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Surface 3</h2>
+      <div class="t">Le client — il exprime son besoin, l'agent l'exécute</div>
+      <div class="d">Le client parle en langage naturel sur WhatsApp ; l'agent crée ou adapte le créneau et déclenche le matching — sans passer par le planificateur pour les cas simples.</div>
+    </div>
+    <div class="wawrap">
+      <div class="phone">
+        <div class="wahead">
+          <div class="av">N</div>
+          <div><div class="nm">Nata · votre planning</div><div class="stt">en ligne</div></div>
+        </div>
+        <div class="wabody">
+          <div class="wb out">Bonjour, il me faut 2 agents SSIAP1 samedi soir à Bercy, 20h–4h<div class="tm">14:20</div></div>
+          <div class="wb in">Bien noté 👍 <b>2 × SSIAP1 · samedi 20h–4h · Bercy.</b> Je lance la recherche et je vous confirme dans la journée.<div class="tm">14:20</div></div>
+          <div class="wsys">➕ 2 créneaux créés → matching lancé</div>
+          <div class="wb out">Finalement décale à 21h<div class="tm">15:02</div></div>
+          <div class="wb in">C'est modifié : <b>21h–4h</b>. Je préviens les agents déjà sollicités. Autre chose ?<div class="tm">15:02</div></div>
+          <div class="wb in">✅ Vos 2 postes de samedi sont couverts : Karim et Nadia, cartes à jour. Bon événement !<div class="tm">18:40</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">Le client n'apprend aucun outil : il écrit son besoin, l'agent le transforme en créneaux et le couvre. Les demandes complexes remontent au planificateur.</div>
+  </div>
+
   <!-- PLAN DE CONSTRUCTION -->
   <div class="sec">
     <div class="sec-head">
       <h2>Plan de construction</h2>
-      <div class="t">~1 mois — et une semaine 0 sans code</div>
+      <div class="t">~5-6 semaines — et une semaine 0 sans code</div>
     </div>
 
     <div class="tir t1">
@@ -528,16 +538,17 @@ flowchart TD
 
     <div class="tir t1">
       <div class="top">
-        <span class="badge">Semaines 1 → 4</span>
+        <span class="badge">Semaines 1 → 6</span>
         <span class="dur">V1 shippable · 1–2 devs</span>
       </div>
       <h3>Le build, en réemployant le socle Nata STR</h3>
-      <div class="sub"><em>logement → site · ménage → créneau · prestataire → intervenant · groupe WhatsApp → même canal.</em> Ce qu'on ajoute vraiment : 3 champs (étiquettes, date d'expiration, dispos) et 1 boucle.</div>
+      <div class="sub"><em>logement → site · ménage → créneau · prestataire → intervenant · groupe WhatsApp → même canal.</em> Ce qu'on ajoute vraiment : l'<b>agent client</b> + l'<b>agent intervenant</b> (dispos, conformité) et la <b>boucle de couverture</b>.</div>
       <div class="tasks">
-        <div class="task"><div class="tx">Modèle de données (5 objets) + collecte des deux côtés (vivier : liste one-shot ; besoins clients : dictés) + création de créneaux + collecte des dispos <small>Semaine 1 · la donnée naît dans Nata, pas d'interface, juste le moteur et WhatsApp</small></div></div>
-        <div class="task"><div class="tx">La boucle de sollicitation — le cœur <small>Semaine 2 · matching (filtres durs), vagues, premier oui gagne, cascade, timeout, escalade avec raison</small></div></div>
-        <div class="task"><div class="tx">Conformité (blocage si expiré) + vue web (trous par urgence + taux d'occupation) + barre agent <small>Semaine 3</small></div></div>
-        <div class="task"><div class="tx">Pilote réel chez un client sécurité événementiel (contrainte la plus dure) + corrections <small>Semaine 4</small></div></div>
+        <div class="task"><div class="tx">Modèle de données + amorçage vivier + <b>agent intervenant</b> (dispos / compétences / conformité) sur WhatsApp <small>Semaine 1 · la donnée naît dans Nata, juste le moteur et WhatsApp</small></div></div>
+        <div class="task"><div class="tx"><b>Agent client</b> — recueil des besoins, changements, annulations sur WhatsApp → crée / modifie les créneaux <small>Semaine 2</small></div></div>
+        <div class="task"><div class="tx">La boucle de sollicitation — le cœur <small>Semaine 3 · matching (filtres durs), vagues, premier oui gagne, cascade, timeout, escalade</small></div></div>
+        <div class="task"><div class="tx">Conformité (blocage si expiré) + vue web (trous par urgence + taux d'occupation) + barre agent <small>Semaine 4</small></div></div>
+        <div class="task"><div class="tx">Pilote réel chez un client sécurité événementiel + corrections <small>Semaines 5-6</small></div></div>
       </div>
     </div>
 
@@ -565,7 +576,7 @@ flowchart TD
           <li>Lecture auto des cartes (OCR = V2) · stockage documentaire.</li>
           <li><b>Contrôle bloquant du droit du travail</b> · optimisation globale du planning.</li>
           <li>Paie · facturation · pointage · appli mobile.</li>
-          <li>Chatbot client · préqualification candidats (V2).</li>
+          <li>OCR des papiers · onboarding avancé · préqualification candidats (V2).</li>
         </ul>
       </div>
     </div>
