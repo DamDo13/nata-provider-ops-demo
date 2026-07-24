@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nata · MVP V1 Smart Staffing — doc de cadrage</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --brand:#059669; --brand-700:#047857; --brand-50:#ECFDF5; --brand-100:#D1FAE5;
+    --ink:#111827; --c2:#374151; --c3:#4b5563; --c4:#6b7280; --c5:#9ca3af;
+    --line:#e5e7eb; --line2:#f3f4f6; --bg:#ffffff; --soft:#f9fafb;
+    --amber:#b45309; --amber-bg:#fef3c7; --amber-line:#fde68a;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --blue:#1d4ed8; --blue-bg:#eff6ff;
+    --slate:#0f172a; --wabg:#efe7de;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:48px 28px 110px}
+  h1{font-size:34px;letter-spacing:-.025em;margin:0 0 10px;line-height:1.1}
+  h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-700);margin:0 0 4px}
+  .sec{margin-top:60px}
+  .sec-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+  .sec-head .t{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+  .sec-head .d{color:var(--c4);font-size:14px;margin-top:4px;max-width:780px}
+  p{margin:0 0 12px}
+  b,strong{font-weight:650}
+  .note{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* header */
+  .hd{display:flex;align-items:flex-start;gap:16px}
+  .logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(155deg,var(--brand),var(--brand-700));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+  .lede{color:var(--c3);font-size:16.5px;max-width:730px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--c3);background:#fff;display:inline-flex;align-items:center;gap:6px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .chip.b1{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-700)}
+  .chip.b2{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+
+  /* statement */
+  .statement{background:var(--slate);color:#fff;border-radius:18px;padding:28px 32px}
+  .statement .big{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .statement .big em{color:#6ee7b7;font-style:normal}
+  .statement .sub{color:#cbd5e1;font-size:14.5px;margin-top:12px}
+
+  /* diagram */
+  .diagram{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 18px;overflow-x:auto}
+  .mermaid{display:flex;justify-content:center}
+
+  /* data table */
+  .dtab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .dtab th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--c5);text-align:left;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .dtab td{font-size:13px;color:var(--c2);padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .dtab tr:last-child td{border-bottom:0}
+  .dtab td b{color:var(--ink)}
+  .src{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .src.man{background:var(--blue-bg);color:var(--blue)}
+  .src.auto{background:var(--brand-50);color:var(--brand-700)}
+  .src.t2{background:var(--amber-bg);color:var(--amber)}
+  .keycall{display:flex;gap:11px;align-items:flex-start;background:var(--brand-50);border:1px solid var(--brand-100);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .keycall .ic{font-size:19px}
+  .keycall p{margin:0;font-size:13.5px;color:#065f46}
+
+  /* features mapping */
+  .ftab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ftab th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:11px 13px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .ftab th.t1{color:var(--brand-700)} .ftab th.t2{color:var(--amber)}
+  .ftab td{font-size:12.5px;color:var(--c2);padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .ftab tr:last-child td{border-bottom:0}
+  .ftab .fnm{font-weight:650;color:var(--ink)}
+  .ftab .fnum{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--c4)}
+  .ftab .lvl{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line2);color:var(--c4)}
+  .ftab td.c1{background:rgba(5,150,105,.06)}
+  .ftab td.c2{background:rgba(180,83,9,.05)}
+  .ftab .g{color:var(--c4);font-weight:400}
+
+  /* WINDOW / app */
+  .win{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 12px 40px -18px rgba(0,0,0,.22)}
+  .win-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .win-bar .d{width:11px;height:11px;border-radius:50%}
+  .win-bar .url{margin-left:12px;font-size:11.5px;color:var(--c4);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+  .tabs{display:flex;gap:4px;padding:9px 14px 0;background:#f3f4f6;border-bottom:1px solid var(--line)}
+  .tab{font-size:12.5px;font-weight:600;color:var(--c4);padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;cursor:default}
+  .tab.on{background:#fff;color:var(--brand-700);border-color:var(--line)}
+  .app{display:grid;grid-template-columns:150px 1fr}
+  .side{background:#fafafa;border-right:1px solid var(--line);padding:14px 10px}
+  .side .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:2px 6px 16px}
+  .side .blogo{width:22px;height:22px;border-radius:6px;background:linear-gradient(155deg,var(--brand),var(--brand-700));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .nav a{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--c3);padding:8px 10px;border-radius:8px;text-decoration:none;margin-bottom:2px}
+  .nav a.on{background:var(--brand-50);color:var(--brand-700);font-weight:650}
+  .main{padding:16px 18px;display:flex;flex-direction:column;min-height:330px}
+  .main .ph{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c5)}
+  .main .pt{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:2px 0 14px}
+
+  /* planning timeline */
+  .timehdr{display:grid;grid-template-columns:120px 1fr;font-size:10px;color:var(--c5);margin-bottom:4px}
+  .ticks{display:flex;justify-content:space-between}
+  .planrow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0;padding:6px 0;border-top:1px solid var(--line2)}
+  .planrow:first-of-type{border-top:0}
+  .plname{font-size:12px;font-weight:600;color:var(--c2);padding-right:8px}
+  .track{position:relative;height:24px;background:var(--line2);border-radius:6px}
+  .blk{position:absolute;top:0;height:24px;border-radius:6px;font-size:10.5px;font-weight:600;display:flex;align-items:center;padding:0 8px;color:#fff;white-space:nowrap;overflow:hidden}
+  .blk.done{background:var(--brand)}
+  .blk.prog{background:var(--blue)}
+  .blk.open{background:#d97706;outline:2px solid #fbbf24;outline-offset:1px}
+
+  /* agent bar */
+  .agentbar{margin-top:auto;border:1px solid var(--brand-100);background:var(--brand-50);border-radius:11px;padding:11px 13px}
+  .agentbar .who{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--brand-700);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .agentbar .msg{font-size:12.5px;color:var(--c2)}
+  .agentbar .acts{display:flex;gap:7px;margin-top:9px}
+  .abtn{font-size:11.5px;font-weight:650;padding:5px 12px;border-radius:7px;border:1px solid var(--brand);background:var(--brand);color:#fff}
+  .abtn.ghost{background:#fff;color:var(--brand-700)}
+
+  /* mini views */
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .miniwin{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .minihd{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#f3f4f6;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;color:var(--c3)}
+  .minihd .on{color:var(--brand-700)}
+  .minibody{padding:12px}
+  /* kanban */
+  .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kcol .kh{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .kcol .kh .kd{width:7px;height:7px;border-radius:50%}
+  .kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:11px;color:var(--c2);box-shadow:0 1px 1px rgba(0,0,0,.03)}
+  .kcard b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:1px}
+  .kcard .who{color:var(--c4)}
+  /* table mini */
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl th{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--c5);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+  .tbl td{font-size:11px;color:var(--c2);padding:6px;border-bottom:1px solid var(--line2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .st{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px}
+  .st.done{background:var(--brand-50);color:var(--brand-700)}
+  .st.prog{background:var(--blue-bg);color:var(--blue)}
+  .st.open{background:var(--amber-bg);color:var(--amber)}
+
+  .mockcap{font-size:12.5px;color:var(--c4);margin-top:10px}
+
+  /* phone */
+  .phone{width:300px;margin:0 auto;border:9px solid #111827;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 16px 44px -18px rgba(0,0,0,.4)}
+  .wahead{background:#075e54;color:#fff;padding:13px 14px 11px;display:flex;align-items:center;gap:10px}
+  .wahead .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(155deg,var(--brand),var(--brand-700));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .wahead .nm{font-size:14px;font-weight:650;line-height:1.1}
+  .wahead .stt{font-size:10.5px;color:#bfe6df}
+  .wabody{background:var(--wabg);padding:13px 11px 16px;min-height:430px;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+  .wb{max-width:80%;padding:7px 10px;border-radius:9px;font-size:12.5px;line-height:1.4;margin-bottom:9px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .wb.in{background:#fff;border-top-left-radius:2px;color:#111}
+  .wb.out{background:#dcf8c6;border-top-right-radius:2px;margin-left:auto;color:#111}
+  .wb .tm{font-size:9.5px;color:#94a3b8;text-align:right;margin-top:3px}
+  .wabtns{display:flex;flex-direction:column;gap:5px;margin:-2px 0 9px}
+  .wabtn{background:#fff;border:1px solid #e5e7eb;border-radius:8px;text-align:center;padding:8px;font-size:12.5px;font-weight:600;color:#1d9bf0}
+  .wsys{text-align:center;font-size:10.5px;color:#5b6b7b;background:#fff7d6;border-radius:7px;padding:5px 9px;margin:0 auto 9px;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .wawrap{max-width:340px;margin:0 auto}
+
+  /* panels */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:13px;background:#fff;padding:18px 20px}
+  .panel.green{border-color:var(--brand-100);background:var(--brand-50)}
+  .panel.red{border-color:var(--red-line);background:var(--red-bg)}
+  .panel h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .panel.green h4{color:var(--brand-700)} .panel.red h4{color:var(--red)}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{font-size:13px;color:var(--c2);padding:6px 0 6px 22px;position:relative;border-top:1px solid rgba(0,0,0,.05)}
+  .panel li:first-child{border-top:0}
+  .panel li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%}
+  .panel.green li:before{background:var(--brand)} .panel.red li:before{background:var(--red)}
+  .panel li b{color:var(--ink)}
+
+  /* topologies */
+  .topos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .topo{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px}
+  .topo .th{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .topo .ti{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--soft);border:1px solid var(--line)}
+  .topo h4{margin:0;font-size:14px}
+  .topo .who{font-size:11px;color:var(--c5);margin:2px 0 9px}
+  .topo p{margin:0;font-size:12.5px;color:var(--c3)}
+  .topo .dl{font-weight:650;color:var(--c2)}
+
+  /* tiroirs */
+  .tir{border-radius:16px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+  .tir.t1{border-color:var(--brand-100);background:linear-gradient(180deg,var(--brand-50),#fff 30%)}
+  .tir.t2{border-color:var(--amber-line);background:linear-gradient(180deg,var(--amber-bg),#fff 30%)}
+  .tir .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .tir .badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .tir.t1 .badge{background:var(--brand);color:#fff} .tir.t2 .badge{background:var(--amber);color:#fff}
+  .tir .dur{font-size:13px;font-weight:700;padding:5px 13px;border-radius:999px;border:1px solid}
+  .tir.t1 .dur{color:var(--brand-700);border-color:var(--brand-100);background:#fff}
+  .tir.t2 .dur{color:var(--amber);border-color:var(--amber-line);background:#fff}
+  .tir h3{margin:2px 0 4px;font-size:20px;letter-spacing:-.01em}
+  .tir .sub{font-size:13.5px;color:var(--c3);margin-bottom:16px}
+  .task{display:flex;gap:13px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)}
+  .task:before{counter-increment:tk;content:counter(tk);flex:0 0 26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .tir.t1 .tasks{counter-reset:tk} .tir.t2 .tasks{counter-reset:tk}
+  .tir.t1 .task:before{background:var(--brand);color:#fff} .tir.t2 .task:before{background:var(--amber);color:#fff}
+  .task .tx{font-size:14px;color:var(--ink);font-weight:600}
+  .task .tx small{display:block;font-weight:400;color:var(--c4);font-size:12.5px;margin-top:2px}
+  .par{font-size:12px;color:var(--c4);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin-top:14px}
+
+  /* surfaces */
+  .surfs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .surf{border:1px solid var(--line);border-radius:13px;background:#fff;padding:17px}
+  .surf .si{font-size:21px;margin-bottom:7px}
+  .surf h4{margin:0 0 5px;font-size:14.5px}
+  .surf p{margin:0;font-size:12.5px;color:var(--c3)}
+
+  .foot{margin-top:70px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--c5)}
+
+  /* fiches config */
+  .fiches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fiche{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+  .fiche .fhd{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:var(--soft)}
+  .fiche .fav{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;flex-shrink:0}
+  .fiche .fnm{font-weight:700;font-size:15px;line-height:1.15}
+  .fiche .fsub{font-size:11.5px;color:var(--c4)}
+  .ftype{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .ftype.soc{background:var(--blue-bg);color:var(--blue)}
+  .ftype.dir{background:var(--brand-50);color:var(--brand-700)}
+  .fbody{padding:12px 15px}
+  .frow{display:grid;grid-template-columns:108px 1fr auto;gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px;align-items:center}
+  .frow:first-child{border-top:0}
+  .fk{color:var(--c5);font-size:11.5px}
+  .fv{color:var(--c2)}
+  .fv b{color:var(--ink)}
+  .stag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.02em}
+  .stag.auto{background:#eff6ff;color:#1d4ed8}
+  .stag.todo{background:#fef3c7;color:#b45309}
+  .srcleg{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:12.5px;color:var(--c4)}
+  .srcleg span{display:inline-flex;align-items:center;gap:7px}
+  .origin{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;margin-left:auto;white-space:nowrap}
+  .origin.a{background:#eff6ff;color:#1d4ed8}
+  .origin.t{background:#fef3c7;color:#b45309}
+  .cflow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .cstep{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;position:relative}
+  .cstep .cn{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .cstep h5{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .cstep p{margin:0;font-size:12px;color:var(--c3)}
+  .carr{display:none}
+  .lchips{display:flex;flex-wrap:wrap;gap:5px}
+  .lchip{font-size:11px;background:var(--line2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--c3)}
+  .ftypes{display:flex;gap:6px;flex-wrap:wrap}
+  .ftypes .ft{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--c4)}
+  .ftypes .ft.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue);font-weight:600}
+  .ftypes .ft.ong{border-color:var(--brand);background:var(--brand-50);color:var(--brand-700);font-weight:600}
+
+  @media (max-width:820px){
+    .two,.topos,.surfs,.minis,.fiches{grid-template-columns:1fr}
+    .kan{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hd">
+    <div class="logo">N</div>
+    <div>
+      <h1>MVP V1 — Smart Staffing : le planning qui détient sa propre donnée</h1>
+      <div class="lede"><b>Nata EST l'outil de planning.</b> Il tient les deux côtés dès le départ — intervenants (compétences, conformité, dispos) <b>et</b> clients (besoins/créneaux) — construit le planning, et gère l'urgence et le remplacement. <b>La donnée est créée dans Nata, jamais importée : on ne se branche sur aucun logiciel métier.</b></div>
+      <div class="chips">
+        <span class="chip b1"><span class="dot"></span>Donnée native · zéro connexion</span>
+        <span class="chip b2">V1 shippable · ~6 semaines</span>
+        <span class="chip">Doc de cadrage · pivot services de proximité · 10 interviews</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPE -->
+  <div class="sec">
+    <div class="statement">
+      <div class="big">On ne peut se brancher sur <em>aucun logiciel métier</em> — c'était déjà le mur de la courte durée (les OTA), on ne le refait pas. Donc Nata <em>détient sa propre donnée de planning</em> : les deux côtés, intervenants <em>et</em> clients, vivent dedans.</div>
+      <div class="sub">Le planning opérationnel vivant — celui qui bouge : dispos, affectation, remplacement — se fait <b>dans Nata</b>, en conversation. L'ERP du client garde la paie, la facturation, la conformité réglementée. La donnée du planning est <b>native</b> : collectée par l'agent des deux côtés, jamais aspirée d'ailleurs. C'est ce qui rend le critère « connexion data » trivial — <b>il n'y a pas de connexion.</b></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Vue technique</h2>
+      <div class="t">Le schéma d'architecture</div>
+      <div class="d">Nata collecte <b>les deux côtés lui-même</b>, via l'agent : le <b>vivier</b> (liste noms+tél one-shot, puis compétences / conformité / dispos en conversation) et les <b>besoins clients</b> (créneaux, qualif exigée). Il construit le planning avec cette donnée. <b>Aucune connexion à un logiciel métier, aucune API fermée.</b></div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  subgraph IN["📥 Les deux côtés — collectés par l'agent, donnée native"]
+    VIV["📇 Côté intervenants&#10;nom · tél · compétences · conformité · dispos&#10;liste one-shot puis conversation"]
+    SITE["🏢 Côté clients&#10;besoins : créneaux · qualif exigée&#10;dicté par le planificateur ou par l'agent"]
+    DISPO["💬 Dispos&#10;maintenues en langage naturel&#10;sur WhatsApp"]
+  end
+  subgraph NATA["🧠 Nata"]
+    AGENT["Agent + moteur déterministe&#10;(intersection d'ensembles)"]
+    DB[("Base&#10;Intervenants · Sites · Créneaux · Sollicitations")]
+  end
+  PLAN["👤 Planificateur — Web app"]
+  WA["💬 WhatsApp 1:1"]
+  INTER["🧑‍🔧 Intervenant / vacataire"]
+
+  VIV --> DB
+  SITE --> DB
+  DISPO --> WA --> AGENT
+  AGENT <--> DB
+  PLAN <--> AGENT
+  AGENT --> WA --> INTER
+  INTER --> WA --> AGENT
+
+  classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef ext fill:#EFF6FF,stroke:#DBEAFE,color:#1E3A8A;
+  classDef set fill:#FEF3C7,stroke:#FDE68A,color:#92400E;
+  class AGENT,DB nata;
+  class WA ext;
+  class VIV,SITE,DISPO set;
+      </pre>
+    </div>
+    <p class="note">Le <b>moteur de matching</b> = <b>code déterministe</b> (une intersection d'ensembles : conformes ∩ compétents ∩ dispos, puis classement). Le <b>LLM</b> = juste l'interface : comprendre le planificateur (« il me faut un SSIAP1 samedi à Bercy »), formuler les messages, lire les réponses. Coût ≈ centimes/jour.</p>
+    <div class="keycall">
+      <span class="ic">🔌</span>
+      <p><b>Le critère « connexion data » est le cœur du pivot — et Nata le retourne :</b> comme la donnée du planning est <b>créée dans l'outil</b> (les deux côtés collectés par l'agent), il n'y a <b>rien à brancher</b>. Se connecter à tous les logiciels métier (Ximi, Sekur, Ozou, OuellePlan, Auguste, Comète…) était infaisable — c'était exactement le mur de la courte durée avec les OTA. Ici <b>on ne dépend de personne.</b></p>
+    </div>
+  </div>
+
+  <!-- MODÈLE DE DONNÉES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le point clé</h2>
+      <div class="t">Le modèle de données — 5 objets</div>
+      <div class="d">Cinq tables suffisent — c'est ce qui rend le délai crédible. <b>Urgence et récurrent sont le même objet</b> : le récurrent fabrique des créneaux à l'avance, l'urgence en fait naître un maintenant. Une fois le créneau né, le code qui le remplit est identique.</div>
+    </div>
+    <table class="dtab">
+      <thead><tr><th>Objet</th><th>Contenu</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Intervenant</b></td>
+          <td>Nom, téléphone, étiquettes de compétence, habilitations (type + date d'expiration), dispos, zone, historique d'acceptation</td>
+          <td><span class="src auto">Collecté par l'agent — liste noms+tél one-shot, puis compétences / conformité / dispos en conversation</span></td>
+        </tr>
+        <tr>
+          <td><b>Client / Site</b></td>
+          <td>Nom, adresse, étiquettes exigées, contact, mode de prise de besoin (piloté / conversationnel)</td>
+          <td><span class="src man">Contrat dicté ou import léger — 5 lignes</span></td>
+        </tr>
+        <tr>
+          <td><b>Besoin</b></td>
+          <td>Une règle récurrente, ou un ponctuel. Fabrique des créneaux.</td>
+          <td><span class="src auto">Créé dans Nata</span></td>
+        </tr>
+        <tr>
+          <td><b>Créneau</b></td>
+          <td>Date, horaires, site, qualif requise — état : ouvert / en sollicitation / couvert / échoué</td>
+          <td><span class="src auto">Fabriqué par le Besoin</span></td>
+        </tr>
+        <tr>
+          <td><b>Sollicitation</b></td>
+          <td>Créneau × intervenant — état : envoyé / accepté / refusé / expiré</td>
+          <td><span class="src auto">Créée par la boucle</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="keycall">
+      <span class="ic">💰</span>
+      <p><b>L'angle de vente = le taux d'occupation</b> (heures facturées ÷ heures payées). Un chiffre que le dirigeant connaît et convertit en euros. Faycal : <b>« je prends un agent à l'autre bout de la ville qui fait 1h et que je paie 4h, alors que j'en connais un juste à côté. »</b> Le moteur envoie le bon, pas le premier venu.</p>
+    </div>
+  </div>
+
+  <!-- LES 4 FILTRES -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le matching</h2>
+      <div class="t">4 filtres — 2 durs, 2 souples</div>
+      <div class="d">La seule IA vraiment utile : transformer la phrase du planificateur en étiquettes. Le matching lui-même = une intersection d'ensembles, pas un modèle.</div>
+    </div>
+    <div class="two">
+      <div class="panel red">
+        <h4>🚧 Durs — on ne passe pas outre</h4>
+        <ul>
+          <li><b>Conformité valide à la date de la mission</b> — le filtre qui tue tout le monde aujourd'hui : une carte qui expire le 10 rend non-affectable le 11, mais dans une grille personne ne le voit.</li>
+          <li><b>Compétence exigée</b> par le site (SSIAP1 ≠ SSIAP2 ; moins-de-3-ans ≠ plus-de-3-ans ; vitres ≠ remise en état).</li>
+          <li><b>Disponibilité déclarée.</b></li>
+          <li><b>Repos légal & plafond horaire</b> (avertissement, pas blocage en V1).</li>
+        </ul>
+      </div>
+      <div class="panel green">
+        <h4>⚖️ Souples — ça classe les candidats</h4>
+        <ul>
+          <li><b>Proximité</b> (le vrai driver du taux d'occupation).</li>
+          <li><b>Continuité sur le site</b> — le client aime revoir la même tête.</li>
+          <li><b>Équité</b> de répartition du volume.</li>
+          <li><b>Taux d'acceptation historique</b> de la personne.</li>
+          <li><b>Coût.</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW AGENTIQUE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Le cœur</h2>
+      <div class="t">Le flow agentique — toutes les branches</div>
+      <div class="d">Pas juste « le presta dit oui ». Ce que Nata fait quand ça coince — et ce qu'il ne remonte pas (silence = tout roule).</div>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TD
+  A["Créneau à couvrir&#10;(désistement ou urgence)"] --> B{"Candidats conformes&#10;+ compétents + dispos ?"}
+  B -->|Aucun| Z["🚨 Escalade planificateur&#10;+ raison exacte + options"]
+  B -->|Oui| C["File classée&#10;proximité · continuité · équité · acceptation"]
+  C --> D["Sollicite le n°1 sur WhatsApp&#10;Oui / Non"]
+  D --> E{"Réponse ? timeout"}
+  E -->|Oui| F["Verrouille + envoie&#10;adresse & consignes"]
+  E -->|Non / silence| G{"Suivant dispo ?"}
+  G -->|Oui| D
+  G -->|Non| Z
+  F --> H["Confirme au client&#10;créneau couvert"]
+  H --> I["Plan à jour · taux d'occupation ↑"]
+
+  classDef nata fill:#ECFDF5,stroke:#A7F3D0,color:#065F46;
+  classDef warn fill:#FEF2F2,stroke:#FECACA,color:#B91C1C;
+  class C,F,H nata;
+  class Z warn;
+      </pre>
+    </div>
+    <p class="note"><b>⚡ Ce qui le rend agentique</b> : sollicite par vagues (les meilleurs d'abord) · cascade seul (refus/silence → suivant) · vérifie la conformité à la date <b>en amont</b> · escalade <b>avec la raison exacte</b>, pas un « au secours » · ne remonte que le delta non résolu.</p>
+  </div>
+
+  <!-- MOCKUP APP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Surface 1</h2>
+      <div class="t">Le planificateur — il parle, l'agent exécute et se justifie</div>
+      <div class="d">La vue unique n'est pas une grille de planning : c'est <b>la liste des créneaux non couverts, classés par urgence</b>. Le reste est invisible parce qu'il est réglé.</div>
+    </div>
+    <div class="win">
+      <div class="win-bar">
+        <span class="d" style="background:#f87171"></span><span class="d" style="background:#fbbf24"></span><span class="d" style="background:#34d399"></span>
+        <span class="url">app.nata.fr/trous</span>
+      </div>
+      <div class="tabs">
+        <span class="tab on">À couvrir</span><span class="tab">Vivier</span><span class="tab">Sites</span>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="brand"><span class="blogo">N</span>Nata</div>
+          <div class="nav">
+            <a class="on">🕳️ À couvrir <span style="margin-left:auto;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px">3</span></a>
+            <a>📇 Vivier</a>
+            <a>🏢 Sites</a>
+            <a>📊 Occupation</a>
+          </div>
+          <div style="margin-top:18px;padding:10px;background:#ECFDF5;border:1px solid #D1FAE5;border-radius:9px">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#047857">Taux d'occupation</div>
+            <div style="font-size:22px;font-weight:800;color:#065f46;margin-top:2px">78 %</div>
+            <div style="font-size:10.5px;color:#059669">▲ +6 pts ce mois</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="ph">Créneaux non couverts</div>
+          <div class="pt">3 trous · classés par urgence</div>
+
+          <table class="tbl">
+            <thead><tr><th>Créneau</th><th>Site</th><th>Qualif</th><th>État</th></tr></thead>
+            <tbody>
+              <tr><td><b>Sam. 20h–4h</b></td><td>Bercy</td><td>SSIAP1 ×3</td><td><span class="st prog">2/3 · en sollicitation</span></td></tr>
+              <tr><td><b>Jeu. 6h–14h</b></td><td>Nation</td><td>SSIAP1</td><td><span class="st open">0 dispo conforme</span></td></tr>
+              <tr><td><b>Ven. 22h–6h</b></td><td>Défense</td><td>Cynophile</td><td><span class="st prog">sollicité, silence</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="agentbar">
+            <div class="who">🤖 Nata</div>
+            <div class="msg">Karim est en arrêt toute la semaine — il était sur 9 créneaux. J'ai <b>re-couvert 7 automatiquement</b>. Reste <b>jeudi 6h–14h à Nation</b> : personne de conforme n'est dispo. J'élargis aux vacataires hors zone ?</div>
+            <div class="acts"><span class="abtn">Élargir hors zone</span><span class="abtn ghost">Voir les 4 non conformes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">Maquette — le planificateur ne réorganise pas sa semaine : il traite des trous. L'agent <b>propose et explique</b> (pas de boîte noire) → c'est ça qui crée la confiance pour lâcher prise.</div>
+  </div>
+
+  <!-- MOCKUP WHATSAPP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Surface 2</h2>
+      <div class="t">L'intervenant — l'agent va chercher le « oui »</div>
+      <div class="d">Offre courte Oui/Non. Adresse & consignes <b>seulement après acceptation</b>. Aucune app à installer. Il déclare aussi ses dispos en écrivant normalement.</div>
+    </div>
+    <div class="wawrap">
+      <div class="phone">
+        <div class="wahead">
+          <div class="av">N</div>
+          <div><div class="nm">Nata · Regiis Security</div><div class="stt">en ligne</div></div>
+        </div>
+        <div class="wabody">
+          <div class="wb in">Salut Karim 👋 Mission dispo : <b>samedi 20h–4h à Bercy</b>, SSIAP1, 8h. Tu prends ?<div class="tm">18:32</div></div>
+          <div class="wabtns">
+            <div class="wabtn">✅ J'accepte</div>
+            <div class="wabtn">❌ Pas dispo</div>
+          </div>
+          <div class="wb out">J'accepte<div class="tm">18:33</div></div>
+          <div class="wsys">🔒 Créneau verrouillé — l'adresse et les consignes sont envoyées</div>
+          <div class="wb in"><b>C'est bon, tu es sur Bercy samedi 20h.</b><br>📍 14 quai de Bercy · entrée prestataires côté rue<br>👤 Contact site : M. Dubois — 06 xx<br>⚠️ Ta carte pro expire le 14/03 — pense à la renouveler.<div class="tm">18:33</div></div>
+          <div class="wb out">Nickel, à samedi 👍<div class="tm">18:34</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="mockcap">Diffusion <b>ciblée</b> — uniquement aux gens conformes, compétents et déclarés dispos — au lieu du message balancé dans le groupe. Premier qui accepte prend ; relance auto si silence ; escalade si personne.</div>
+  </div>
+
+  <!-- PLAN DE CONSTRUCTION -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Plan de construction</h2>
+      <div class="t">6 semaines — et une semaine 0 sans code</div>
+    </div>
+
+    <div class="tir t1">
+      <div class="top">
+        <span class="badge">Semaine 0 · pré-code</span>
+        <span class="dur">le plus important</span>
+      </div>
+      <h3>Pilote manuel</h3>
+      <div class="sub">Jouer l'agent à la main dans WhatsApp chez un vrai client (sécurité de préférence). On mesure les 2 chiffres qui déterminent toute la conception de la boucle : <b>combien de sollicitations pour un « oui »</b>, et <b>en combien de temps</b>. Les deviner = se garantir de refaire le travail.</div>
+    </div>
+
+    <div class="tir t1">
+      <div class="top">
+        <span class="badge">Semaines 1 → 6</span>
+        <span class="dur">V1 shippable · 1–2 devs</span>
+      </div>
+      <h3>Le build, en réemployant le socle Nata STR</h3>
+      <div class="sub"><em>logement → site · ménage → créneau · prestataire → intervenant · groupe WhatsApp → même canal.</em> Ce qu'on ajoute vraiment : 3 champs (étiquettes, date d'expiration, dispos) et 1 boucle.</div>
+      <div class="tasks">
+        <div class="task"><div class="tx">Modèle de données (5 objets) + collecte des deux côtés (vivier : liste one-shot ; besoins clients : dictés) + création de créneaux <small>Semaine 1 · la donnée naît dans Nata, pas d'interface, juste le moteur et WhatsApp</small></div></div>
+        <div class="task"><div class="tx">La boucle de sollicitation — le cœur <small>Semaine 2 · vagues, premier oui gagne, cascade, timeout, escalade avec raison</small></div></div>
+        <div class="task"><div class="tx">Dispos en langage naturel + re-confirmation à J-X + règles de récurrence <small>Semaine 3 · fabrication de créneaux à l'avance</small></div></div>
+        <div class="task"><div class="tx">Vue web (lecture) : trous par urgence + taux d'occupation + barre agent <small>Semaine 4</small></div></div>
+        <div class="task"><div class="tx">Pilote réel chez un client sécurité (contrainte la plus dure) <small>Semaine 5</small></div></div>
+        <div class="task"><div class="tx">Corrections + 2ᵉ pilote sur une autre verticale (garde d'enfants ou seniors) <small>Semaine 6</small></div></div>
+      </div>
+    </div>
+
+    <div class="keycall">
+      <span class="ic">⚠️</span>
+      <p><b>À lancer dès J1 en parallèle</b> : la validation du template WhatsApp (Meta, ~48 h–2 semaines) — c'est le vrai délai incompressible.</p>
+    </div>
+  </div>
+
+  <!-- GARDE-FOUS + HORS V1 -->
+  <div class="sec">
+    <div class="two">
+      <div class="panel green">
+        <h4>🔒 Garde-fous (dans l'outil, pas le prompt)</h4>
+        <ul>
+          <li>Adresse + consignes envoyées <b>seulement après acceptation</b>.</li>
+          <li>L'agent <b>avertit</b> sur le droit du travail (repos 11h, plafonds), <b>ne bloque pas</b> ; le planificateur valide → il reste <b>décideur, donc responsable</b>.</li>
+          <li>Ne solliciter que des intervenants <b>conformes à la date de mission</b>.</li>
+          <li>Tout audité ; le planificateur peut override.</li>
+        </ul>
+      </div>
+      <div class="panel red">
+        <h4>🚫 Hors V1 (à assumer)</h4>
+        <ul>
+          <li>Lecture auto des cartes (OCR = V2) · stockage documentaire.</li>
+          <li><b>Contrôle bloquant du droit du travail</b> · optimisation globale du planning.</li>
+          <li>Paie · facturation · pointage · appli mobile.</li>
+          <li>Chatbot client · préqualification candidats (V2).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIBLAGE -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2>Go-to-market</h2>
+      <div class="t">Ciblage & acceptation pilote</div>
+    </div>
+    <div class="surfs">
+      <div class="surf"><div class="si">🎯</div><h4>Cible</h4><p>Structures où le planificateur est <b>déjà saturé</b> : quelques dizaines d'intervenants actifs, plusieurs sites, de l'<b>événementiel</b> (horaires qui bougent → vacataires → dispos volatiles).</p></div>
+      <div class="surf"><div class="si">🚫</div><h4>À éviter</h4><p>Petites structures sur bon logiciel spécialisé (Thomas / Sekur : « quand j'aurai grandi »). Le seuil d'achat est réel.</p></div>
+      <div class="surf"><div class="si">✅</div><h4>Acceptation</h4><p>Moins de trous non couverts que le manuel · la boucle tourne quasi sans intervention · temps jusqu'à couverture mesuré · taux d'occupation en hausse.</p></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Nata · MVP V1 Smart Staffing — doc de cadrage interne · pivot vers les services de proximité &amp; à la personne · construit à partir de 10 interviews (Thomas, Faycal, Théodore — sécurité ; Marwa, Majid, Nathan — garde d'enfants ; Anne-Sophie — seniors ; Magali — soutien scolaire ; Élise + Club Evolia93 — fédération SAP). Document de travail, à ajuster avant la spec d'implémentation.
+  </div>
+
+</div>
+<script>
+  mermaid.initialize({startOnLoad:true, theme:'base', themeVariables:{
+    fontFamily:'Inter, sans-serif', fontSize:'14px',
+    primaryColor:'#ffffff', primaryBorderColor:'#d1d5db', primaryTextColor:'#111827',
+    lineColor:'#9ca3af', secondaryColor:'#f9fafb', tertiaryColor:'#f3f4f6'
+  }});
+</script>
+</body>
+</html>
